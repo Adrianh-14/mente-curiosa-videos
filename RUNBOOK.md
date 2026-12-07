@@ -18,7 +18,11 @@ Si git no tiene acceso, conecta el repo con la herramienta add_repo (owner `Adri
 1. Genera de 8 a 10 ideas en los formatos que mejor funcionan en la página: **"Supongamos que…"** (el mejor, con 9.3k reproducciones), **"¿Qué pasaría si…?"** y **"5 datos que parecen mentira"**. Incluye 1 o 2 ideas tomadas de tendencias actuales (usa WebSearch para buscar curiosidades virales de esta semana).
 2. Puntúa cada idea de 1 a 10 en: gancho (peligro, extremo o una pregunta imposible de ignorar), interés universal, facilidad para mostrarla en animación, parecido con los reels que mejor funcionaron, novedad (que no esté en publicados.md) y datos verificables.
 3. Elige la de mayor puntaje total y guarda la tabla en `proyectos/<nombre>/viralidad.md`.
-4. **Nunca** elijas salud sexual, temas médicos delicados, política, tragedias recientes ni nada que pueda ser desinformación. Esos temas rinden poco y ponen en riesgo la monetización.
+4. **Variedad:** son 6 reels al día. No repitas la misma categoría (espacio, cuerpo humano, océano, Tierra, historia, animales, tecnología) en 2 reels seguidos. Mira las 2 últimas filas de publicados.md.
+5. **Convertir vistas en seguidores** (meta: 10k seguidores en 28 días):
+   - Si un reel de las últimas 48 h pasó de 3,000 reproducciones, haz su **PARTE 2** (otro escenario del mismo tema) y pon "Parte 2" en el gancho y en el caption. Las series hacen que la gente siga la página.
+   - En la escena final y en el caption pide seguir la página: "Sígueme para la Parte 2" o "Sígueme, mañana otro más loco".
+6. **Nunca** elijas salud sexual, temas médicos delicados, política, tragedias recientes ni nada que pueda ser desinformación. Esos temas rinden poco y ponen en riesgo la monetización.
 
 ## 3. Datos y guion
 - Verifica cada número con WebSearch, idealmente con 2 fuentes. Si un dato no se puede verificar, quítalo.
