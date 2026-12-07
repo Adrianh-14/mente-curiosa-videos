@@ -1,0 +1,4 @@
+__pycache__/
+proyectos/*/scene*.mp4
+proyectos/*/*.wav
+proyectos/*/raw.mp4
