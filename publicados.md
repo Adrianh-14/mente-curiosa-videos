@@ -3,3 +3,4 @@
 | fecha | nombre | formato | puntaje viral | id del reel |
 |---|---|---|---|---|
 | 2026-12-06 | estratosfera | supongamos que | 9/10 | 1435532686314540_122115257925547810 |
+| 2026-12-07 | venus | supongamos que | 9/10 (54/60) | 1435532686314540_122115426075547810 |
