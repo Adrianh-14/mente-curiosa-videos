@@ -19,9 +19,10 @@ Si git no tiene acceso, conecta el repo con la herramienta add_repo (owner `Adri
 2. Puntúa cada idea de 1 a 10 en: gancho (peligro, extremo o una pregunta imposible de ignorar), interés universal, facilidad para mostrarla en animación, parecido con los reels que mejor funcionaron, novedad (que no esté en publicados.md) y datos verificables.
 3. Elige la de mayor puntaje total y guarda la tabla en `proyectos/<nombre>/viralidad.md`.
 4. **Variedad:** son 6 reels al día. No repitas la misma categoría (espacio, cuerpo humano, océano, Tierra, historia, animales, tecnología) en 2 reels seguidos. Mira las 2 últimas filas de publicados.md.
-5. **Convertir vistas en seguidores** (meta: 10k seguidores en 28 días):
-   - Si un reel de las últimas 48 h pasó de 3,000 reproducciones, haz su **PARTE 2** (otro escenario del mismo tema) y pon "Parte 2" en el gancho y en el caption. Las series hacen que la gente siga la página.
-   - En la escena final y en el caption pide seguir la página: "Sígueme para la Parte 2" o "Sígueme, mañana otro más loco".
+5. **Convertir vistas en seguidores** (prioridad n.º 1: Facebook pide 10,000 seguidores y 150,000 visualizaciones únicas en 28 días para monetizar; hoy los reels convierten ~0.2 % de vistas en seguidores):
+   - **Todo es una serie.** Cada tema nuevo es "Parte 1" y deja planeada su Parte 2 (escríbela en `proyectos/<nombre>/viralidad.md`). Si un reel de los últimos 3 días pasó de 2,000 reproducciones, la siguiente ejecución hace su **Parte 2/3** (otro escenario del mismo tema), respetando la regla de variedad (si la categoría choca con la del reel anterior, hazla en la ejecución siguiente). Pon "Parte N" en el gancho, en la pill de la escena 0 y en el caption. Máximo 2 de cada 6 reels del día pueden ser continuaciones.
+   - **"Sígueme" desde el principio:** en la escena 0 muestra, desde el segundo ~1 hasta el final de la escena, una `pill` pequeña "👉 SÍGUEME · PARTE 2 MAÑANA" (o "PARTE 3 MAÑANA") cerca de y≈1250, sin tapar el `stamp`. La voz no cambia en la línea 0.
+   - **Cierre:** la línea 6 (voz y escena) siempre termina con "Sígueme para la Parte <N+1>". En el caption, segunda línea: "👉 Sígueme: mañana sale la Parte <N+1>".
 6. **Nunca** elijas salud sexual, temas médicos delicados, política, tragedias recientes ni nada que pueda ser desinformación. Esos temas rinden poco y ponen en riesgo la monetización.
 
 ## 3. Datos y guion
@@ -44,7 +45,7 @@ IMPACT_LIST = [en(0) - 0.8, ...]   # momentos de golpe de cámara
 - Reglas:
   - Deja libre la franja de subtítulos (y > 1380) y la parte de arriba (y < 240). El contenido principal va entre y 250 y 1350.
   - En `img` (RGBA), dibujar con relleno semitransparente usando ImageDraw **reemplaza** píxeles y abre huecos. Para transparencias usa `glow()` (ya compone bien) o `img.alpha_composite(capa)`.
-  - Escena 0: el texto "SUPONGAMOS QUE…" (o el del formato) arriba y un `stamp` de impacto al final. Escena 6: `share_plane` y el texto final.
+  - Escena 0: el texto "SUPONGAMOS QUE…" (o el del formato) arriba y un `stamp` de impacto al final. Escena 6: `share_plane` y una `pill` "SÍGUEME · PARTE <N+1>".
   - El badge superior se configura con la variable de entorno `MC_LABEL` (por defecto "SUPONGAMOS QUE…"). Usa `MC_LABEL="¿QUÉ PASARÍA SI…?"` o `"¿SABÍAS QUE…?"` según el formato.
 - Sonido opcional: `proyectos/<nombre>/sfx.py`, que corre dentro de `engine/mix_v.py` con `whoosh/boom/pop/ding/tick/riser(at, …)` y `st()/en()` vía `M.st`. Si no lo creas, se usa un sonido por defecto.
 
