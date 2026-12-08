@@ -1,0 +1,181 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:IB;src:url(../../../engine/fonts/InterDisplay-Black.otf)}
+@font-face{font-family:IE;src:url(../../../engine/fonts/InterDisplay-ExtraBold.otf)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0a0f24}
+body{font-family:IE,sans-serif;color:#fff;position:relative}
+#bg{position:absolute;inset:0;background:radial-gradient(1200px 900px at 50% 40%,#2b2a8a 0%,#141a4a 45%,#080c1e 100%)}
+#grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 2px,transparent 2px),linear-gradient(90deg,rgba(255,255,255,.05) 2px,transparent 2px);background-size:90px 90px}
+.blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55}
+.abs{position:absolute}
+#brand{left:50%;top:70px;transform:translateX(-50%);display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.18);padding:14px 30px;border-radius:60px;font-size:36px;font-family:IB;white-space:nowrap}
+#head{left:50px;right:50px;top:180px;height:250px;display:flex;align-items:center;justify-content:center;text-align:center;font-family:IB;font-size:84px;line-height:1.04;letter-spacing:-1px;text-shadow:0 8px 30px rgba(0,0,0,.45)}
+#head em{font-style:normal;color:#ffd23f}
+#phone{left:260px;top:460px;width:560px;height:1110px;border-radius:74px;background:#0c0c14;padding:16px;box-shadow:0 40px 120px rgba(0,0,0,.6),0 0 0 4px #3a3a52,inset 0 0 0 2px #222}
+#screen{position:relative;width:100%;height:100%;border-radius:60px;overflow:hidden;background:#f4f5fb;color:#1b1b2e}
+#notch{position:absolute;left:50%;top:14px;width:150px;height:36px;margin-left:-75px;background:#0c0c14;border-radius:20px;z-index:20}
+.scr{position:absolute;inset:0;opacity:0}
+.appbar{height:180px;background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;padding:76px 32px 0;font-size:34px;font-family:IB}
+.appbar small{display:block;font-family:IE;font-size:22px;opacity:.85;margin-top:4px}
+.mods{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;padding:26px}
+.mod{background:#fff;border-radius:22px;height:140px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-size:19px;color:#333;box-shadow:0 6px 18px rgba(30,30,80,.1)}
+.mod span{font-size:50px}
+.qm{position:absolute;font-family:IB;font-size:120px;color:#ffd23f;text-shadow:0 10px 30px rgba(0,0,0,.5);z-index:35}
+.menu{padding:20px 0}
+.mi{display:flex;align-items:center;gap:20px;padding:22px 34px;font-size:28px;color:#333}
+.mi span{font-size:34px;width:44px;text-align:center}
+.mi.hl{background:linear-gradient(90deg,#ffd23f,#ffb020);color:#1b1450;font-family:IB;border-radius:0 40px 40px 0;margin-right:40px}
+.vc{display:flex;gap:18px;align-items:center;margin:18px 24px;background:#fff;border-radius:22px;padding:16px;box-shadow:0 6px 18px rgba(30,30,80,.1)}
+.th{width:150px;height:96px;border-radius:16px;display:flex;align-items:center;justify-content:center;position:relative;font-size:44px}
+.th i{position:absolute;right:8px;bottom:6px;font-style:normal;background:rgba(0,0,0,.7);color:#fff;font-size:16px;padding:2px 8px;border-radius:8px;font-family:IB}
+.vc .tt{font-family:IB;font-size:24px}
+.vc .ss{font-size:18px;color:#777;margin-top:4px}
+.play{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.9);display:flex;align-items:center;justify-content:center;font-size:20px;color:#4f46e5;position:absolute}
+#player{margin:26px 24px;height:420px;border-radius:26px;background:#141a4a;position:relative;overflow:hidden}
+#pbar{position:absolute;left:24px;right:24px;bottom:24px;height:12px;border-radius:6px;background:rgba(255,255,255,.25)}
+#pbar i{display:block;height:100%;width:0;border-radius:6px;background:#ffd23f}
+#mini{position:absolute;left:60px;top:50px;width:380px;height:280px;border-radius:20px;background:#f4f5fb;padding:20px}
+.mrow{height:46px;border-radius:12px;background:#fff;margin-bottom:12px;display:flex;align-items:center;padding:0 16px;font-size:20px;color:#333;box-shadow:0 3px 10px rgba(0,0,0,.08)}
+#mbtn{height:50px;border-radius:14px;background:#22c55e;color:#fff;font-family:IB;font-size:22px;display:flex;align-items:center;justify-content:center}
+.step{margin:14px 24px;padding:18px 22px;background:#fff;border-radius:20px;font-size:23px;display:flex;gap:16px;align-items:center;box-shadow:0 4px 12px rgba(30,30,80,.08)}
+.step b{width:44px;height:44px;border-radius:50%;background:#4f46e5;color:#fff;font-family:IB;display:flex;align-items:center;justify-content:center;flex:none}
+.float{position:absolute;z-index:30}
+#check{left:600px;top:900px;width:430px;background:#fff;color:#1b1b2e;border-radius:30px;padding:30px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+#check .ci{display:flex;gap:16px;align-items:center;font-size:30px;padding:10px 0;font-family:IB}
+#check .ci span{width:48px;height:48px;border-radius:50%;background:#22c55e;color:#fff;display:flex;align-items:center;justify-content:center;font-size:30px}
+#ready{left:540px;top:1420px;transform:translateX(-50%);background:#22c55e;color:#fff;font-family:IB;font-size:44px;padding:22px 40px;border-radius:30px;white-space:nowrap;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+#tap{left:0;top:0;width:110px;height:110px;margin:-55px 0 0 -55px;border-radius:50%;border:8px solid rgba(255,255,255,.95);background:rgba(255,255,255,.25);z-index:40}
+#cta{left:0;right:0;top:500px;display:flex;flex-direction:column;align-items:center;gap:34px;opacity:0}
+#cta .name{font-family:IB;font-size:110px;letter-spacing:-2px}
+#cta .free{background:#22c55e;color:#fff;font-family:IB;font-size:44px;padding:18px 40px;border-radius:50px}
+#cta .url{font-family:IB;font-size:64px;color:#ffd23f}
+#cta .ap{background:rgba(255,255,255,.12);border:3px solid #ffd23f;font-family:IB;font-size:42px;padding:20px 40px;border-radius:30px}
+#cta .go{background:#fff;color:#4f46e5;font-family:IB;font-size:44px;padding:30px 54px;border-radius:40px;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+#cap{left:60px;right:60px;top:1640px;text-align:center;font-family:IB;font-size:58px;line-height:1.15;text-shadow:0 4px 14px rgba(0,0,0,.8)}
+#cap span{opacity:0}
+#cap span.on{opacity:1}
+#cap span.cur{color:#ffd23f}
+#prog{left:0;top:0;height:10px;background:#ffd23f}
+</style></head><body>
+<div id="bg"></div><div id="grid"></div>
+<div class="blob" id="b1" style="width:600px;height:600px;background:#7c3aed;left:-150px;top:300px"></div>
+<div class="blob" id="b2" style="width:500px;height:500px;background:#ff8a00;right:-180px;top:1100px;opacity:.3"></div>
+<div id="prog" class="abs"></div>
+<div id="brand" class="abs">__LOGO_CHIP__Catálogo Flash</div>
+<div id="head" class="abs"></div>
+
+<div id="phone" class="abs"><div id="screen"><div id="notch"></div>
+  <div class="scr" id="s0">
+    <div class="appbar">Mi negocio<small>Inicio</small></div>
+    <div class="mods">
+      <div class="mod"><span>💵</span>Caja</div><div class="mod"><span>📦</span>Productos</div><div class="mod"><span>🗂️</span>Categorías</div>
+      <div class="mod"><span>📊</span>Inventario</div><div class="mod"><span>🧾</span>Facturación</div><div class="mod"><span>🤝</span>Por cobrar</div>
+      <div class="mod"><span>🛒</span>Compras</div><div class="mod"><span>⭐</span>Lealtad</div><div class="mod"><span>📈</span>Analítica</div>
+    </div>
+  </div>
+  <div class="scr" id="s1">
+    <div class="appbar">Menú<small>Catálogo Flash</small></div>
+    <div class="menu">
+      <div class="mi"><span>🏠</span>Inicio</div><div class="mi"><span>💵</span>Caja y ventas</div><div class="mi"><span>📦</span>Productos</div>
+      <div class="mi"><span>📊</span>Inventario</div><div class="mi"><span>🤝</span>Cuentas por cobrar</div>
+      <div class="mi" id="apr"><span>🎓</span>Aprende</div>
+      <div class="mi"><span>⚙️</span>Configuración</div>
+    </div>
+  </div>
+  <div class="scr" id="s2">
+    <div class="appbar">🎓 Aprende<small>Videotutoriales</small></div>
+    <div id="vlist"></div>
+  </div>
+  <div class="scr" id="s3">
+    <div class="appbar">🎓 Aprende<small>Reproduciendo</small></div>
+    <div id="player"><div id="mini"><div class="mrow" id="m1">📦 Nombre del producto</div><div class="mrow" id="m2">💲 Precio: RD$ 650</div><div class="mrow" id="m3">📷 Foto agregada ✓</div><div id="mbtn">Guardar</div></div><div id="pbar"><i id="pb"></i></div></div>
+    <div class="step"><b>1</b>Mira el video corto</div>
+    <div class="step"><b>2</b>Hazlo tú en tu cuenta</div>
+    <div class="step"><b>3</b>¡Sigue vendiendo!</div>
+  </div>
+</div></div>
+
+<div class="qm" id="q1">?</div><div class="qm" id="q2">?</div><div class="qm" id="q3">?</div>
+<div id="check" class="float"><div class="ci"><span>✓</span>Productos</div><div class="ci"><span>✓</span>Caja</div><div class="ci"><span>✓</span>Catálogo</div></div>
+<div id="ready" class="float">¡Listo para vender! 🚀</div>
+<div id="tap" class="float"></div>
+
+<div id="cta" class="abs">__LOGO_BIG__<div class="name">Catálogo Flash</div>
+  <div class="free">GRATIS · SIN TARJETA</div><div class="url">catalogoflash.com</div>
+  <div class="ap">🎓 Busca «Aprende» en la plataforma</div><div class="go" id="go">Crear mi cuenta 👉</div></div>
+
+<div id="cap" class="abs"></div>
+<script>
+const D = __DURS__, LINES = __LINES__, GAP = 0.3, T0 = 0.3;
+const S = []; let tt = T0; for (const d of D) { S.push([tt, tt + d]); tt += d + GAP; }
+const TOTAL = S[S.length - 1][1] + 1.8; window.TOTAL = TOTAL;
+const HEAD = ["¿No sabes por dónde <em>empezar</em>? 🤔", "Busca la sección <em>Aprende</em> 🎓", "Videotutoriales <em>paso a paso</em>", "A tu ritmo, desde el <em>celular</em>", "¿Te trabaste? <em>Aprende</em> te ayuda", "Empieza <em>gratis</em> hoy"];
+const cl = x => Math.max(0, Math.min(1, x)), eo = x => 1 - Math.pow(1 - cl(x), 3);
+const back = x => { x = cl(x); const c = 1.7; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const $ = id => document.getElementById(id);
+const vids = [["📦", "Sube tus productos", "#fde68a", "1:20"], ["💵", "Cobra en la caja", "#bbf7d0", "1:05"], ["🔗", "Comparte tu catálogo", "#bfdbfe", "0:50"], ["📊", "Controla tu inventario", "#e9d5ff", "1:10"], ["🤝", "Anota los fiaos", "#fecaca", "0:55"]];
+$("vlist").innerHTML = vids.map(v => `<div class="vc"><div class="th" style="background:${v[2]}">${v[0]}<div class="play" style="left:55px;top:28px">▶</div><i>${v[3]}</i></div><div><div class="tt">${v[1]}</div><div class="ss">Video tutorial</div></div></div>`).join("");
+const LW = LINES.map(l => l.split(" "));
+function sh(el, o, tr) { el.style.opacity = o; if (tr !== undefined) el.style.transform = tr; }
+function floatEl(id, on, u, t0, dx, rot, dy = 0) {
+  const el = $(id); if (!on || u < t0) { el.style.opacity = 0; return; }
+  const k = back((u - t0) / 0.5); el.style.opacity = cl((u - t0) / 0.2);
+  el.style.transform = `translate(${dx * (1 - k)}px,${dy * (1 - k) + 6 * Math.sin(u * 3)}px) rotate(${rot * k}deg) scale(${0.7 + 0.3 * k})`;
+}
+function render(t) {
+  let sc = 0; for (let i = 0; i < S.length; i++) if (t >= S[i][0] - GAP / 2) sc = i;
+  const u = t - S[sc][0], hu = t - (S[sc][0] - GAP / 2);
+  $("prog").style.width = (100 * t / TOTAL) + "%";
+  $("b1").style.transform = `translate(${80 * Math.sin(t * 0.6)}px,${60 * Math.cos(t * 0.5)}px)`;
+  $("b2").style.transform = `translate(${-70 * Math.sin(t * 0.4)}px,${50 * Math.cos(t * 0.7)}px)`;
+  $("head").innerHTML = "<span>" + HEAD[sc] + "</span>"; sh($("head"), cl(hu / 0.25), `scale(${0.8 + 0.2 * back(hu / 0.4)})`);
+  // phone in/out
+  const ph = $("phone");
+  if (sc < 5) { const k = eo(t / 0.6); sh(ph, 1, `translateY(${900 * (1 - k)}px)`); }
+  else { const k = eo(hu / 0.5); sh(ph, 1 - k, `translateY(${700 * k}px) scale(${1 - 0.3 * k})`); }
+  // screens: s0 (sc0), s1 (sc1), s2 (sc2), s3 (sc3, sc4)
+  const map = [0, 1, 2, 3, 3, 3];
+  ["s0", "s1", "s2", "s3"].forEach((id, k) => { const on = map[sc] === k; const first = (k === 3 && sc === 4) || sc === 5; const a = on ? (first ? 1 : cl(hu / 0.2)) : 0; sh($(id), a, `translateX(${on && !first ? (1 - eo(hu / 0.3)) * 60 : 0}px)`); });
+  // s0: módulos + signos de pregunta
+  document.querySelectorAll("#s0 .mod").forEach((m, k) => { const a = sc === 0 ? back((t - 0.3 - k * 0.07) / 0.35) : 1; m.style.transform = `scale(${Math.max(0, a)})`; });
+  [[200, 640, 0.9], [860, 760, 1.3], [180, 1150, 1.7]].forEach(([x, y, t0], k) => {
+    const el = $("q" + (k + 1)); if (sc === 0 && t > t0) { const a = back((t - t0) / 0.4); sh(el, 1, `translate(${x}px,${y + 10 * Math.sin(t * 4 + k)}px) rotate(${(k - 1) * 14 + 6 * Math.sin(t * 3 + k)}deg) scale(${a})`); } else sh(el, 0);
+  });
+  // s1: tap en Aprende
+  const apr = $("apr"); const hl = sc === 1 && u > 1.5; apr.classList.toggle("hl", hl || sc > 1);
+  // s2: lista de videos
+  document.querySelectorAll("#vlist .vc").forEach((v, k) => { const a = sc === 2 ? eo((u - 0.1 - k * 0.15) / 0.35) : 1; sh(v, a, `translateX(${(1 - a) * 120}px)`); });
+  // s3: reproductor
+  const pu = sc === 3 ? u : sc === 4 ? 3.3 + u : 0;
+  $("pb").style.width = (100 * cl(pu / 6.5)) + "%";
+  ["m1", "m2", "m3"].forEach((id, k) => sh($(id), cl((pu - 0.4 - k * 0.6) / 0.3)));
+  $("mbtn").style.transform = `scale(${pu > 2.6 && pu < 2.9 ? 0.92 : 1})`;
+  document.querySelectorAll("#s3 .step").forEach((s, k) => { const a = sc >= 3 ? eo((pu - 0.6 - k * 0.5) / 0.35) : 0; sh(s, a, `translateY(${(1 - a) * 40}px)`); });
+  // s4: checklist
+  floatEl("check", sc === 4, u, 0.3, 200, -4);
+  document.querySelectorAll("#check .ci").forEach((c, k) => sh(c, sc === 4 ? cl((u - 0.6 - k * 0.35) / 0.2) : 0));
+  floatEl("ready", sc === 4, u, 1.9, 0, 0, 80);
+  if (sc === 4 && u > 1.9) $("ready").style.transform += " translateX(-50%)";
+  // tap
+  let tp = null;
+  if (sc === 1 && u > 1.0 && u < 2.0) { const r = apr.getBoundingClientRect(); tp = [r.left + r.width / 2, r.top + r.height / 2, u - 1.0]; }
+  if (sc === 2 && u > 1.4 && u < 2.3) { const r = document.querySelector("#vlist .vc").getBoundingClientRect(); tp = [r.left + 90, r.top + r.height / 2, u - 1.4]; }
+  if (sc === 5 && u > 2.4 && u < 3.5) { const r = $("go").getBoundingClientRect(); tp = [r.left + r.width / 2, r.top + r.height / 2, u - 2.4]; }
+  if (tp) { const k = tp[2]; sh($("tap"), cl(k / 0.15) * (1 - cl((k - 0.7) / 0.2)), `translate(${tp[0]}px,${tp[1]}px) scale(${1 - 0.25 * Math.sin(cl((k - 0.3) / 0.3) * Math.PI)})`); }
+  else sh($("tap"), 0);
+  // cta
+  if (sc === 5) { const k = back((hu - 0.3) / 0.6); sh($("cta"), cl((hu - 0.3) / 0.3), `scale(${0.6 + 0.4 * k})`); $("go").style.transform = `scale(${1 + 0.05 * Math.sin(t * 8)})`; }
+  else sh($("cta"), 0);
+  // subtítulos
+  const li = S.findIndex(([a, b]) => t >= a - 0.05 && t <= b + 0.15);
+  if (li < 0) { $("cap").innerHTML = ""; return; }
+  const w = LW[li], f = cl((t - S[li][0]) / (S[li][1] - S[li][0]));
+  const tot = w.reduce((s, x) => s + x.length + 1, 0); let acc = 0, cur = -1;
+  for (let k = 0; k < w.length; k++) { if (f * tot >= acc) cur = k; acc += w[k].length + 1; }
+  const c0 = Math.floor(cur / 6) * 6, chunk = w.slice(c0, c0 + 6);
+  $("cap").innerHTML = chunk.map((x, k) => `<span class="${c0 + k <= cur ? 'on' : ''} ${c0 + k === cur ? 'cur' : ''}">${x}</span>`).join(" ");
+}
+window.render = render;
+</script></body></html>

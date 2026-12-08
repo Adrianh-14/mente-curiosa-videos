@@ -1,4 +1,7 @@
-import json, numpy as np, soundfile as sf
+# Uso: python3 tools/mix.py <nombre>  -> proyectos/<nombre>/audio.wav  (sonidos extra opcionales en proyectos/<nombre>/sfx.py)
+import json, numpy as np, soundfile as sf, os, sys
+CF = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+os.chdir(os.path.join(CF, "proyectos", sys.argv[1]))
 D = json.load(open("durs.json")); GAP, T0 = 0.3, 0.3
 S = []; t = T0
 for d in D: S.append((t, t + d)); t += d + GAP
@@ -25,9 +28,7 @@ for k, bt in enumerate(np.arange(0, TOT, b / 2)):
     ch = [1, 1.26, 1.5, 2][(k) % 4]; y, e = E(.25, 10)
     add(mus, bt, .05 * np.sin(2 * np.pi * root * ch * y) * e)
 for i in range(1, len(S)): whoosh(S[i][0] - .15)
-for k in range(6): pop(S[1][0] + .4 + k * .15, .12)
-pop(S[1][0] + 2.4); pop(S[2][0] + .1); pop(S[2][0] + 2.75, .3); ding(S[2][0] + 3.1)
-ding(S[3][0] + 2.6, .25); pop(S[4][0] + .6); ding(S[4][0] + 1.6); pop(S[5][0] + 3.3, .3)
+if os.path.exists("sfx.py"): exec(open("sfx.py").read())  # usa pop/ding/whoosh(at) y S[i][0]
 env = np.ones(n); fade = int(1.2 * sr); env[-fade:] = np.linspace(1, 0, fade)
 mix = vox * 1.0 + mus * 0.35 + sfx * 0.8
 mix = mix * env; mix = mix / max(1e-6, np.abs(mix).max()) * 0.92

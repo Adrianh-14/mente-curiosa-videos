@@ -1,0 +1,5 @@
+# Reels publicados — Catálogo Flash
+
+| fecha | nombre | pilar | tema | id del reel |
+|---|---|---|---|---|
+| 2026-12-08 | promo1 | función destacada | cuaderno → catálogo, caja, inventario, fiaos (logo genérico, antes de la regla de marca) | 1414600898409906_122117531319541802 |
