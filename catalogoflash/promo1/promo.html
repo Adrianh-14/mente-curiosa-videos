@@ -1,0 +1,233 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:IB;src:url(../../engine/fonts/InterDisplay-Black.otf)}
+@font-face{font-family:IE;src:url(../../engine/fonts/InterDisplay-ExtraBold.otf)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0a0f24}
+body{font-family:IE,sans-serif;color:#fff;position:relative}
+#bg{position:absolute;inset:0;background:radial-gradient(1200px 900px at 50% 40%,#2b2a8a 0%,#141a4a 45%,#080c1e 100%)}
+#grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 2px,transparent 2px),linear-gradient(90deg,rgba(255,255,255,.05) 2px,transparent 2px);background-size:90px 90px}
+.blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55}
+.abs{position:absolute}
+#brand{left:50%;top:70px;transform:translateX(-50%);display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.18);padding:14px 30px;border-radius:60px;font-size:36px;font-family:IB}
+.bolt{display:inline-block;width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#ffd23f,#ff8a00);display:flex;align-items:center;justify-content:center;font-size:30px;color:#1b1450}
+#head{left:60px;right:60px;top:180px;height:250px;display:flex;align-items:center;justify-content:center;text-align:center;font-family:IB;font-size:86px;line-height:1.02;letter-spacing:-1px;text-shadow:0 8px 30px rgba(0,0,0,.45)}
+#head em{font-style:normal;color:#ffd23f}
+#phone{left:260px;top:460px;width:560px;height:1110px;border-radius:70px;background:#0c0c14;padding:16px;box-shadow:0 40px 120px rgba(0,0,0,.6),0 0 0 4px #3a3a52,inset 0 0 0 2px #222}
+#screen{position:relative;width:100%;height:100%;border-radius:56px;overflow:hidden;background:#f4f5fb;color:#1b1b2e}
+#notch{position:absolute;left:50%;top:14px;width:140px;height:34px;margin-left:-70px;background:#0c0c14;border-radius:20px;z-index:20}
+.scr{position:absolute;inset:0;opacity:0}
+.appbar{height:170px;background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;padding:70px 30px 0;font-size:30px;font-family:IB}
+.appbar small{display:block;font-family:IE;font-size:20px;opacity:.8;margin-top:4px}
+.search{margin:-28px 24px 0;height:58px;border-radius:30px;background:#fff;box-shadow:0 6px 20px rgba(0,0,0,.12);display:flex;align-items:center;padding:0 24px;color:#999;font-size:22px;position:relative}
+.gridp{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:22px}
+.card{background:#fff;border-radius:22px;padding:14px;box-shadow:0 6px 18px rgba(30,30,80,.1);transform-origin:50% 60%}
+.card .img{height:120px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:70px}
+.card .n{font-size:19px;margin-top:10px;color:#333}
+.card .p{font-family:IB;font-size:22px;color:#4f46e5;margin-top:2px}
+.float{position:absolute;z-index:30}
+#qr{left:720px;top:860px;width:330px;background:#fff;border-radius:34px;padding:26px;color:#1b1b2e;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+#qrc{width:250px;height:250px;margin:0 auto;display:grid;grid-template-columns:repeat(21,1fr)}
+#qrc i{display:block}
+#qr .u{font-size:19px;margin-top:14px;color:#4f46e5;font-family:IB}
+#wa{left:30px;top:470px;width:430px;background:#25d366;color:#0b2a17;border-radius:30px 30px 30px 6px;padding:22px 26px;font-size:30px;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+#wa b{display:block;font-family:IB;font-size:22px;color:#0b3d1f;margin-bottom:6px}
+.row{display:flex;justify-content:space-between;align-items:center;padding:20px 26px;border-bottom:2px solid #e6e7f2;font-size:24px;background:#fff}
+.row b{font-family:IB}
+.total{margin:24px;border-radius:24px;background:#1b1b2e;color:#fff;padding:24px;display:flex;justify-content:space-between;align-items:center;font-size:26px}
+.total b{font-family:IB;font-size:40px;color:#ffd23f}
+.btn{margin:0 24px;height:90px;border-radius:26px;background:linear-gradient(135deg,#22c55e,#16a34a);color:#fff;font-family:IB;font-size:34px;display:flex;align-items:center;justify-content:center}
+#inv{left:640px;top:700px;width:380px;background:#fff;color:#1b1b2e;border-radius:26px;padding:28px;box-shadow:0 30px 80px rgba(0,0,0,.55)}
+#inv .h{display:flex;justify-content:space-between;align-items:center}
+#inv .lg{width:64px;height:64px;border-radius:16px;background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;font-family:IB;font-size:30px;display:flex;align-items:center;justify-content:center}
+#inv .pdf{background:#ef4444;color:#fff;font-family:IB;font-size:24px;padding:8px 16px;border-radius:12px}
+#inv .l{height:14px;border-radius:7px;background:#e6e7f2;margin-top:16px}
+#inv .t{margin-top:22px;display:flex;justify-content:space-between;font-family:IB;font-size:28px}
+.stock{padding:22px 26px;background:#fff;border-bottom:2px solid #e6e7f2}
+.stock .top{display:flex;justify-content:space-between;font-size:24px}
+.stock .top b{font-family:IB}
+.bar{height:16px;border-radius:8px;background:#e6e7f2;margin-top:12px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:8px;background:#22c55e}
+#toast{left:330px;top:640px;width:480px;background:#fff;color:#1b1b2e;border-radius:26px;padding:22px 26px;box-shadow:0 30px 70px rgba(0,0,0,.5);border-left:14px solid #f59e0b;font-size:26px}
+#toast b{font-family:IB;display:block;font-size:28px;color:#b45309}
+.debt{margin:26px 24px;background:#fff;border-radius:26px;padding:28px;box-shadow:0 8px 24px rgba(30,30,80,.1)}
+.debt .who{display:flex;align-items:center;gap:18px;font-family:IB;font-size:30px}
+.av{width:70px;height:70px;border-radius:50%;background:#fde68a;display:flex;align-items:center;justify-content:center;font-size:40px}
+.debt .amt{font-family:IB;font-size:60px;margin-top:20px;color:#dc2626}
+.debt .lab{font-size:22px;color:#777}
+.pay{margin:0 24px;background:#ecfdf5;border:3px solid #22c55e;border-radius:22px;padding:22px 26px;display:flex;justify-content:space-between;font-size:26px;color:#065f46}
+.pay b{font-family:IB}
+#ok{left:640px;top:1050px;background:#22c55e;color:#fff;font-family:IB;font-size:34px;padding:22px 30px;border-radius:24px;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+#note{left:140px;top:520px;width:800px;height:900px;background:#fffbe6;border-radius:20px;box-shadow:0 40px 100px rgba(0,0,0,.6);padding:70px 70px 0 120px;color:#1e3a8a;background-image:linear-gradient(#fffbe6 66px,#a5c8ff 66px,#a5c8ff 69px,#fffbe6 69px);background-size:100% 70px;background-position:0 40px}
+#note::before{content:"";position:absolute;left:90px;top:0;bottom:0;width:4px;background:#f87171}
+.nl{height:70px;font-size:42px;line-height:70px;font-family:IE;font-style:italic;transform:skewX(-6deg)}
+#scrib{position:absolute;left:0;top:0;width:800px;height:900px}
+#tap{left:0;top:0;width:110px;height:110px;margin:-55px 0 0 -55px;border-radius:50%;border:8px solid rgba(255,255,255,.95);background:rgba(255,255,255,.25);z-index:40}
+#cta{left:0;right:0;top:520px;display:flex;flex-direction:column;align-items:center;gap:34px;opacity:0}
+#cta .big{width:240px;height:240px;border-radius:64px;background:linear-gradient(135deg,#ffd23f,#ff8a00);color:#1b1450;font-size:170px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 120px rgba(255,180,40,.6)}
+#cta .name{font-family:IB;font-size:96px;letter-spacing:-2px}
+#cta .free{background:#22c55e;color:#fff;font-family:IB;font-size:44px;padding:18px 40px;border-radius:50px}
+#cta .url{font-family:IB;font-size:64px;color:#ffd23f}
+#cta .go{background:#fff;color:#4f46e5;font-family:IB;font-size:44px;padding:30px 54px;border-radius:40px;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+#cap{left:60px;right:60px;top:1640px;text-align:center;font-family:IB;font-size:58px;line-height:1.15;text-shadow:0 4px 14px rgba(0,0,0,.8)}
+#cap span{opacity:.0}
+#cap span.on{opacity:1}
+#cap span.cur{color:#ffd23f}
+#prog{left:0;top:0;height:10px;background:#ffd23f}
+</style></head><body>
+<div id="bg"></div><div id="grid"></div>
+<div class="blob" id="b1" style="width:600px;height:600px;background:#7c3aed;left:-150px;top:300px"></div>
+<div class="blob" id="b2" style="width:500px;height:500px;background:#ff8a00;right:-180px;top:1100px;opacity:.3"></div>
+<div id="prog" class="abs"></div>
+<div id="brand" class="abs"><span class="bolt">⚡</span>Catálogo Flash</div>
+<div id="head" class="abs"></div>
+
+<div id="note" class="abs">
+  <div class="nl">Fiao Juan — 500</div>
+  <div class="nl">María 2 jabones ¿pagó?</div>
+  <div class="nl">Pedro 1,200 (+300??)</div>
+  <div class="nl">Quedan… ¿3 o 5?</div>
+  <div class="nl">Venta $$ — no sé</div>
+  <div class="nl">Fiao Rosa — 850</div>
+  <svg id="scrib" viewBox="0 0 800 900"><path id="sp" d="M60 120 C200 60 300 260 420 140 S650 300 720 160 M80 420 C240 330 380 560 520 420 S700 560 740 440 M100 700 L700 760" stroke="#ef4444" stroke-width="16" fill="none" stroke-linecap="round" stroke-dasharray="3000" stroke-dashoffset="3000"/></svg>
+</div>
+
+<div id="phone" class="abs"><div id="screen"><div id="notch"></div>
+  <div class="scr" id="s1">
+    <div class="appbar">Tienda La Esquina<small>Catálogo · 48 productos</small></div>
+    <div class="search">🔍&nbsp; Buscar producto…</div>
+    <div class="gridp" id="gp"></div>
+  </div>
+  <div class="scr" id="s2">
+    <div class="appbar">Caja<small>Nueva venta</small></div>
+    <div style="height:20px"></div>
+    <div class="row it"><span>🧴 Perfume Oud ×2</span><b>RD$ 2,600</b></div>
+    <div class="row it"><span>🧼 Jabón natural ×3</span><b>RD$ 450</b></div>
+    <div class="row it"><span>🎁 Envoltura regalo</span><b>RD$ 400</b></div>
+    <div class="total"><span>Total</span><b id="tot">RD$ 0</b></div>
+    <div class="btn" id="cobrar">Cobrar</div>
+  </div>
+  <div class="scr" id="s3">
+    <div class="appbar">Inventario<small>Stock en tiempo real</small></div>
+    <div style="height:20px"></div>
+    <div class="stock"><div class="top"><span>🧴 Perfume Oud</span><b id="oudn">12</b></div><div class="bar"><i id="oudb" style="width:80%"></i></div></div>
+    <div class="stock"><div class="top"><span>🧼 Jabón natural</span><b>34</b></div><div class="bar"><i style="width:70%"></i></div></div>
+    <div class="stock"><div class="top"><span>👟 Tenis blancos</span><b>18</b></div><div class="bar"><i style="width:55%"></i></div></div>
+    <div class="stock"><div class="top"><span>🧢 Gorra negra</span><b>25</b></div><div class="bar"><i style="width:62%"></i></div></div>
+    <div class="stock"><div class="top"><span>⌚ Reloj sport</span><b>9</b></div><div class="bar"><i style="width:35%"></i></div></div>
+  </div>
+  <div class="scr" id="s4">
+    <div class="appbar">Cuentas por cobrar<small>Fiaos y abonos</small></div>
+    <div class="debt"><div class="who"><span class="av">👨🏽</span>Juan Pérez</div>
+      <div class="amt" id="debt">RD$ 1,500</div><div class="lab">Balance pendiente</div>
+      <div class="bar" style="height:22px;margin-top:20px"><i id="debtb" style="width:0%"></i></div></div>
+    <div class="pay" id="pay"><span>Abono · hoy</span><b>− RD$ 500</b></div>
+  </div>
+</div></div>
+
+<div id="qr" class="float"><div id="qrc"></div><div class="u">catalogoflash.com/laesquina</div></div>
+<div id="wa" class="float"><b>Cliente · WhatsApp</b>¡Hola! Quiero 2 perfumes 🧴</div>
+<div id="inv" class="float"><div class="h"><span class="lg">LE</span><span class="pdf">PDF</span></div>
+  <div style="font-family:IB;font-size:30px;margin-top:18px">FACTURA #0001</div>
+  <div class="l" style="width:90%"></div><div class="l" style="width:70%"></div><div class="l" style="width:80%"></div>
+  <div class="t"><span>Total</span><span style="color:#4f46e5">RD$ 3,450</span></div></div>
+<div id="toast" class="float"><b>⚠️ Se está acabando</b>Perfume Oud: quedan 3</div>
+<div id="ok" class="float">✓ Abono anotado</div>
+<div id="tap" class="float"></div>
+
+<div id="cta" class="abs"><div class="big">⚡</div><div class="name">Catálogo Flash</div>
+  <div class="free">GRATIS · SIN TARJETA</div><div class="url">catalogoflash.com</div><div class="go" id="go">Crear mi catálogo 👉</div></div>
+
+<div id="cap" class="abs"></div>
+<script>
+const D = __DURS__, LINES = __LINES__, GAP = 0.3, T0 = 0.3;
+const S = []; let tt = T0; for (const d of D) { S.push([tt, tt + d]); tt += d + GAP; }
+const TOTAL = S[S.length - 1][1] + 1.8; window.TOTAL = TOTAL;
+const HEAD = ["¿Todavía en <em>cuaderno</em>? 📒", "Tu catálogo en <em>1 minuto</em>", "Pedidos por <em>WhatsApp</em> + caja", "Inventario <em>automático</em>", "Los fiaos, <em>bajo control</em>", "Empieza <em>gratis</em> hoy"];
+const cl = x => Math.max(0, Math.min(1, x)), eo = x => 1 - Math.pow(1 - cl(x), 3);
+const back = x => { x = cl(x); const c = 1.7; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const $ = id => document.getElementById(id);
+const prods = [["🧴", "Perfume Oud", "1,300", "#fde68a"], ["👟", "Tenis blancos", "2,900", "#bfdbfe"], ["🧢", "Gorra negra", "650", "#e9d5ff"], ["⌚", "Reloj sport", "1,850", "#bbf7d0"], ["🎧", "Audífonos", "1,200", "#fecaca"], ["🧼", "Jabón natural", "150", "#fbcfe8"]];
+$("gp").innerHTML = prods.map(p => `<div class="card"><div class="img" style="background:${p[3]}">${p[0]}</div><div class="n">${p[1]}</div><div class="p">RD$ ${p[2]}</div></div>`).join("");
+let q = ""; let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+for (let y = 0; y < 21; y++) for (let x = 0; x < 21; x++) {
+  const f = (a, b) => x >= a && x < a + 7 && y >= b && y < b + 7;
+  let on = rnd() > 0.5;
+  for (const [a, b] of [[0, 0], [14, 0], [0, 14]]) if (f(a, b)) { const dx = x - a, dy = y - b; on = (dx == 0 || dx == 6 || dy == 0 || dy == 6) || (dx >= 2 && dx <= 4 && dy >= 2 && dy <= 4); }
+  q += `<i style="background:${on ? '#1b1b2e' : 'transparent'}"></i>`;
+}
+$("qrc").innerHTML = q;
+LINES_W = LINES.map(l => l.split(" "));
+const fmt = n => "RD$ " + Math.round(n).toLocaleString("en-US");
+function sh(el, o, tr) { el.style.opacity = o; if (tr !== undefined) el.style.transform = tr; }
+function render(t) {
+  let sc = 0; for (let i = 0; i < S.length; i++) if (t >= S[i][0] - GAP / 2) sc = i;
+  const u = t - S[sc][0];
+  $("prog").style.width = (100 * t / TOTAL) + "%";
+  $("b1").style.transform = `translate(${80 * Math.sin(t * 0.6)}px,${60 * Math.cos(t * 0.5)}px)`;
+  $("b2").style.transform = `translate(${-70 * Math.sin(t * 0.4)}px,${50 * Math.cos(t * 0.7)}px)`;
+  // headline
+  const hu = t - (S[sc][0] - GAP / 2);
+  $("head").innerHTML = "<span>" + HEAD[sc] + "</span>"; sh($("head"), cl(hu / 0.25), `scale(${0.8 + 0.2 * back(hu / 0.4)})`);
+  // notebook
+  const nt = $("note");
+  if (sc === 0) {
+    const ls = nt.querySelectorAll(".nl"); ls.forEach((l, k) => l.style.opacity = cl((t - 0.2 - k * 0.28) / 0.2));
+    const shake = t > 1.9 ? 6 * Math.sin(t * 60) * (1 - cl((t - 1.9) / 0.6)) : 0;
+    sh(nt, 1, `translate(${shake}px,${80 * (1 - eo(t / 0.5))}px) rotate(-4deg)`);
+    $("sp").style.strokeDashoffset = 3000 * (1 - eo((t - 1.6) / 0.9));
+  } else {
+    const k = eo((t - S[1][0] + GAP / 2) / 0.5); sh(nt, 1 - k, `translate(${-900 * k}px,0) rotate(${-4 - 20 * k}deg)`);
+  }
+  // phone
+  const ph = $("phone");
+  if (sc === 0) sh(ph, 0, "translateY(900px)");
+  else if (sc < 5) { const k = eo((t - S[1][0] + GAP / 2) / 0.6); sh(ph, 1, `translateY(${900 * (1 - k)}px)`); }
+  else { const k = eo(hu / 0.5); sh(ph, 1 - k, `translateY(${700 * k}px) scale(${1 - 0.3 * k})`); }
+  ["s1", "s2", "s3", "s4"].forEach((id, k) => { const on = sc === k + 1 || (sc === 5 && k === 3); const el = $(id); const a = on ? cl(hu / 0.2) : 0; sh(el, a, `translateX(${(1 - eo(hu / 0.3)) * 60}px)`); });
+  // s1
+  document.querySelectorAll("#gp .card").forEach((c, k) => { const a = sc === 1 ? back((u - 0.4 - k * 0.15) / 0.4) : 1; c.style.transform = `scale(${Math.max(0, a)})`; });
+  floatEl("qr", sc === 1, u, 2.4, 160, 0);
+  // s2
+  floatEl("wa", sc === 2, u, 0.1, -160, 0);
+  document.querySelectorAll("#s2 .it").forEach((r, k) => { const a = sc === 2 ? eo((u - 0.9 - k * 0.3) / 0.3) : 1; sh(r, a, `translateX(${(1 - a) * 80}px)`); });
+  $("tot").textContent = fmt(3450 * eo((u - 1.2) / 1.2));
+  const press = sc === 2 && u > 2.7 && u < 3.0; $("cobrar").style.transform = `scale(${press ? 0.94 : 1})`;
+  floatEl("inv", sc === 2, u, 3.1, 200, -6);
+  // s3
+  const n = sc === 3 ? Math.round(12 - 9 * eo((u - 0.5) / 2.0)) : 12;
+  $("oudn").textContent = n; $("oudn").style.color = n <= 5 ? "#dc2626" : "";
+  $("oudb").style.width = (n / 15 * 100) + "%"; $("oudb").style.background = n <= 5 ? "#ef4444" : "#22c55e";
+  floatEl("toast", sc === 3, u, 2.6, 0, 0, -120);
+  // s4
+  const pa = sc >= 4 ? eo((u - 0.6) / 0.4) : 0; sh($("pay"), sc >= 4 ? pa : 0, `translateY(${(1 - pa) * 40}px)`);
+  const dv = sc === 4 ? 1500 - 500 * eo((u - 1.0) / 1.0) : 1000; $("debt").textContent = fmt(dv);
+  $("debtb").style.width = ((1500 - dv) / 1500 * 100) + "%";
+  floatEl("ok", sc === 4, u, 1.6, 160, 4);
+  // tap
+  let tp = null;
+  if (sc === 2 && u > 2.3 && u < 3.2) { const r = $("cobrar").getBoundingClientRect(); tp = [r.left + r.width / 2, r.top + r.height / 2, u - 2.3]; }
+  if (sc === 5 && u > 3.0 && u < 4.2) { const r = $("go").getBoundingClientRect(); tp = [r.left + r.width / 2, r.top + r.height / 2, u - 3.0]; }
+  if (tp) { const k = tp[2]; sh($("tap"), cl(k / 0.15) * (1 - cl((k - 0.7) / 0.2)), `translate(${tp[0]}px,${tp[1]}px) scale(${1 - 0.25 * Math.sin(cl((k - 0.3) / 0.3) * Math.PI)})`); }
+  else sh($("tap"), 0);
+  // cta
+  if (sc === 5) { const k = back((hu - 0.3) / 0.6); sh($("cta"), cl((hu - 0.3) / 0.3), `scale(${0.6 + 0.4 * k})`); $("go").style.transform = `scale(${1 + 0.05 * Math.sin(t * 8)})`; }
+  else sh($("cta"), 0);
+  // captions
+  const li = S.findIndex(([a, b]) => t >= a - 0.05 && t <= b + 0.15);
+  if (li < 0) { $("cap").innerHTML = ""; return; }
+  const w = LINES_W[li], f = cl((t - S[li][0]) / (S[li][1] - S[li][0]));
+  const tot = w.reduce((s, x) => s + x.length + 1, 0); let acc = 0, cur = -1;
+  for (let k = 0; k < w.length; k++) { if (f * tot >= acc) cur = k; acc += w[k].length + 1; }
+  // show chunk of up to 6 words around current
+  const c0 = Math.floor(cur / 6) * 6, chunk = w.slice(c0, c0 + 6);
+  $("cap").innerHTML = chunk.map((x, k) => `<span class="${c0 + k <= cur ? 'on' : ''} ${c0 + k === cur ? 'cur' : ''}">${x}</span>`).join(" ");
+}
+function floatEl(id, on, u, t0, dx, rot, dy = 0) {
+  const el = $(id); if (!on || u < t0) { el.style.opacity = 0; return; }
+  const k = back((u - t0) / 0.5); el.style.opacity = cl((u - t0) / 0.2);
+  el.style.transform = `translate(${dx * (1 - k)}px,${dy * (1 - k) + 6 * Math.sin(u * 3)}px) rotate(${rot * k}deg) scale(${0.7 + 0.3 * k})`;
+}
+window.render = render;
+</script></body></html>
