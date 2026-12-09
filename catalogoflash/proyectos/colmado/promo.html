@@ -1,0 +1,195 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:IB;src:url(../../../engine/fonts/InterDisplay-Black.otf)}
+@font-face{font-family:IE;src:url(../../../engine/fonts/InterDisplay-ExtraBold.otf)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0a0f24}
+body{font-family:IE,sans-serif;color:#fff;position:relative}
+#bg{position:absolute;inset:0;background:radial-gradient(1200px 900px at 50% 40%,#2b2a8a 0%,#141a4a 45%,#080c1e 100%)}
+#grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 2px,transparent 2px),linear-gradient(90deg,rgba(255,255,255,.05) 2px,transparent 2px);background-size:90px 90px}
+.blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55}
+.abs{position:absolute}
+#brand{left:50%;top:70px;transform:translateX(-50%);display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.18);padding:14px 30px;border-radius:60px;font-size:36px;font-family:IB}
+#head{left:60px;right:60px;top:180px;height:250px;display:flex;align-items:center;justify-content:center;text-align:center;font-family:IB;font-size:86px;line-height:1.02;letter-spacing:-1px;text-shadow:0 8px 30px rgba(0,0,0,.45)}
+#head em{font-style:normal;color:#ffd23f}
+#phone{left:260px;top:460px;width:560px;height:1110px;border-radius:70px;background:#0c0c14;padding:16px;box-shadow:0 40px 120px rgba(0,0,0,.6),0 0 0 4px #3a3a52,inset 0 0 0 2px #222}
+#screen{position:relative;width:100%;height:100%;border-radius:56px;overflow:hidden;background:#f4f5fb;color:#1b1b2e}
+#notch{position:absolute;left:50%;top:14px;width:140px;height:34px;margin-left:-70px;background:#0c0c14;border-radius:20px;z-index:20}
+.scr{position:absolute;inset:0;opacity:0}
+.appbar{height:170px;background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;padding:70px 30px 0;font-size:30px;font-family:IB}
+.appbar small{display:block;font-family:IE;font-size:20px;opacity:.8;margin-top:4px}
+.search{margin:-28px 24px 0;height:58px;border-radius:30px;background:#fff;box-shadow:0 6px 20px rgba(0,0,0,.12);display:flex;align-items:center;padding:0 24px;color:#999;font-size:22px;position:relative}
+.gridp{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:22px}
+.card{background:#fff;border-radius:22px;padding:14px;box-shadow:0 6px 18px rgba(30,30,80,.1);transform-origin:50% 60%}
+.card .img{height:120px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:70px}
+.card .n{font-size:19px;margin-top:10px;color:#333}
+.card .p{font-family:IB;font-size:22px;color:#4f46e5;margin-top:2px}
+.float{position:absolute;z-index:30}
+
+.list{padding:18px 22px}
+.row{display:flex;align-items:center;gap:16px;background:#fff;border-radius:20px;padding:16px 18px;margin-bottom:12px;box-shadow:0 4px 14px rgba(30,30,80,.08);font-size:23px;transform-origin:50% 50%}
+.av{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:IB;font-size:24px;color:#fff;flex:none}
+.row .nm{flex:1}.row .nm small{display:block;font-size:17px;color:#888}
+.row .amt{font-family:IB;font-size:25px;color:#dc2626}
+.tot{margin:20px 22px 0;border-radius:24px;background:#fff;padding:20px 24px;box-shadow:0 6px 18px rgba(30,30,80,.1);font-size:20px;color:#666}
+.tot b{display:block;font-family:IB;font-size:40px;color:#1b1b2e;margin-top:4px}
+#nb{background:#fff8dc;background-image:repeating-linear-gradient(#fff8dc 0 58px,#9ec5e8 58px 60px);}
+#nb .mg{position:absolute;left:70px;top:0;bottom:0;width:3px;background:#f08a8a}
+#nb h3{position:absolute;left:96px;top:78px;font-family:IB;font-size:40px;color:#2b3a67;transform:rotate(-2deg)}
+.ln{position:absolute;left:96px;right:24px;font-size:31px;color:#22346b;font-family:IE;font-style:italic;white-space:nowrap}
+.ln s{color:#b91c1c}
+.blot{position:absolute;border-radius:50%;background:rgba(40,60,120,.25)}
+#q{left:620px;top:560px;background:#ef4444;color:#fff;font-family:IB;font-size:40px;padding:22px 30px;border-radius:30px 30px 30px 6px;box-shadow:0 20px 60px rgba(0,0,0,.5);line-height:1.15}
+#abono{left:200px;top:1240px;width:680px;background:#fff;color:#1b1b2e;border-radius:34px;padding:26px 30px;display:flex;gap:20px;align-items:center;box-shadow:0 24px 70px rgba(0,0,0,.55);font-size:28px}
+#abono .ic{width:76px;height:76px;border-radius:50%;background:#22c55e;color:#fff;font-size:44px;display:flex;align-items:center;justify-content:center;flex:none;font-family:IB}
+#abono b{font-family:IB;display:block;font-size:32px}
+.tk{display:flex;justify-content:space-between;padding:14px 4px;border-bottom:2px dashed #e3e3ee;font-size:25px}
+.tk span:last-child{font-family:IB}
+#ttl{display:flex;justify-content:space-between;padding:20px 4px 0;font-family:IB;font-size:36px}
+#pay{position:absolute;left:22px;right:22px;bottom:30px;height:96px;border-radius:28px;background:#4f46e5;color:#fff;font-family:IB;font-size:32px;display:flex;align-items:center;justify-content:center}
+#pdf{left:560px;top:820px;width:440px;background:#fff;color:#1b1b2e;border-radius:22px;padding:26px;box-shadow:0 30px 90px rgba(0,0,0,.6);font-size:19px}
+#pdf .hd{display:flex;align-items:center;gap:14px;border-bottom:3px solid #4f46e5;padding-bottom:14px;margin-bottom:12px}
+#pdf .lg{width:84px;height:84px;border-radius:16px;border:3px dashed #a5a5c8;color:#8484a8;font-family:IB;font-size:16px;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.1}
+#pdf .hd b{font-family:IB;font-size:24px;display:block}
+#pdf .r{display:flex;justify-content:space-between;padding:5px 0;color:#444}
+#pdf .t{display:flex;justify-content:space-between;font-family:IB;font-size:26px;margin-top:10px}
+#pdf .tag{position:absolute;right:-18px;top:-22px;background:#ef4444;color:#fff;font-family:IB;font-size:24px;padding:8px 18px;border-radius:16px}
+.inv{display:flex;align-items:center;gap:14px;background:#fff;border-radius:20px;padding:14px 18px;margin-bottom:12px;box-shadow:0 4px 14px rgba(30,30,80,.08);font-size:23px}
+.inv .e{font-size:42px;width:56px;text-align:center}
+.inv .nm{flex:1}
+.bar{height:12px;border-radius:6px;background:#e5e7f0;margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:#22c55e;border-radius:6px}
+.inv .q{font-family:IB;font-size:26px;width:60px;text-align:right}
+.inv.low{background:#fef2f2;box-shadow:0 0 0 3px #ef4444}
+.inv.low .bar i{background:#ef4444}.inv.low .q{color:#dc2626}
+#alert{left:120px;top:1300px;width:840px;background:#fff;color:#1b1b2e;border-radius:34px;padding:26px 30px;display:flex;gap:22px;align-items:center;box-shadow:0 24px 70px rgba(0,0,0,.55);font-size:28px;border-left:14px solid #f59e0b}
+#alert .ic{font-size:60px}
+#alert b{font-family:IB;display:block;font-size:34px}
+#wa{left:30px;top:600px;width:520px;background:#dcf8c6;color:#1b2b1f;border-radius:34px 34px 34px 8px;padding:26px 30px;font-size:34px;line-height:1.25;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+#wa b{display:block;font-family:IB;font-size:24px;color:#0f766e;margin-bottom:6px}
+#qr{left:600px;top:1060px;width:420px;background:#fff;border-radius:34px;padding:26px;color:#1b1b2e;text-align:center;box-shadow:0 30px 90px rgba(0,0,0,.6)}
+#qr .k{font-family:IB;font-size:27px;margin-bottom:14px}
+#qrc{width:290px;height:290px;margin:0 auto;display:grid;grid-template-columns:repeat(21,1fr)}
+#qrc i{display:block}
+#qr .u{font-size:21px;margin-top:14px;color:#4f46e5;font-family:IB}
+#tap{left:0;top:0;width:110px;height:110px;margin:-55px 0 0 -55px;border-radius:50%;border:8px solid rgba(255,255,255,.95);background:rgba(255,255,255,.25);z-index:40}
+#cta{left:0;right:0;top:600px;display:flex;flex-direction:column;align-items:center;gap:40px;opacity:0}
+#cta .name{font-family:IB;font-size:110px;letter-spacing:-2px}
+#cta .free{background:#22c55e;color:#fff;font-family:IB;font-size:48px;padding:20px 44px;border-radius:50px}
+#cta .url{font-family:IB;font-size:72px;color:#ffd23f}
+#cta .go{background:#fff;color:#4f46e5;font-family:IB;font-size:46px;padding:30px 54px;border-radius:40px;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+#cap{left:60px;right:60px;top:1640px;text-align:center;font-family:IB;font-size:58px;line-height:1.15;text-shadow:0 4px 14px rgba(0,0,0,.8)}
+#cap span{opacity:0}#cap span.on{opacity:1}#cap span.cur{color:#ffd23f}
+#prog{left:0;top:0;height:10px;background:#ffd23f}
+</style></head><body>
+<div id="bg"></div><div id="grid"></div>
+<div class="blob" id="b1" style="width:600px;height:600px;background:#7c3aed;left:-150px;top:300px"></div>
+<div class="blob" id="b2" style="width:500px;height:500px;background:#f59e0b;right:-180px;top:1100px;opacity:.25"></div>
+<div id="prog" class="abs"></div>
+<div id="brand" class="abs">__LOGO_CHIP__Catálogo Flash</div>
+<div id="head" class="abs"></div>
+<div id="phone" class="abs"><div id="screen"><div id="notch"></div>
+  <div class="scr" id="s0"><div id="nb" style="position:absolute;inset:0"><div class="mg"></div><h3>FIAOS 📒</h3><div id="lns"></div></div></div>
+  <div class="scr" id="s1"><div class="appbar">Cuentas por cobrar<small>Colmado La Esquina</small></div>
+    <div class="tot">Total por cobrar<b id="totv">RD$ 3,475</b></div><div class="list" id="deb"></div></div>
+  <div class="scr" id="s2"><div class="appbar">Caja y ventas<small>Venta #0127</small></div>
+    <div class="list" id="tks"></div><div id="pay">Cobrar RD$ 725</div></div>
+  <div class="scr" id="s3"><div class="appbar">Inventario<small>Colmado La Esquina · 64 productos</small></div><div class="list" id="invs"></div></div>
+  <div class="scr" id="s4"><div class="appbar">Colmado La Esquina<small>Catálogo · precios al día</small></div>
+    <div class="search">🔍&nbsp; Buscar producto…</div><div class="gridp" id="gp"></div></div>
+</div></div>
+<div id="q" class="float">¿Y cuánto<br>me debe? 🤔</div>
+<div id="abono" class="float"><div class="ic">✓</div><div><b>Abono registrado</b>Doña Carmen · RD$ 200</div></div>
+<div id="pdf" class="float"><div class="tag">PDF</div><div class="hd"><div class="lg">TU<br>LOGO</div><div><b>Colmado La Esquina</b>Factura #0127</div></div>
+  <div class="r"><span>Arroz 5 lb</span><span>225</span></div><div class="r"><span>Aceite 1 L</span><span>210</span></div><div class="r"><span>Salami 1 lb</span><span>180</span></div><div class="r"><span>Refresco 2 L</span><span>110</span></div>
+  <div class="t"><span>Total</span><span>RD$ 725</span></div></div>
+<div id="alert" class="float"><div class="ic">⚠️</div><div><b>Se está acabando</b>Aceite 1 L · quedan 3</div></div>
+<div id="wa" class="float"><b>Nuevo pedido · WhatsApp</b>¡Saludos! Mándame:<br>1 × Arroz 5 lb<br>2 × Refresco 2 L</div>
+<div id="qr" class="float"><div class="k">📲 Escanea y mira los precios</div><div id="qrc"></div><div class="u">catalogoflash.com/laesquina</div></div>
+<div id="tap" class="float"></div>
+<div id="cta" class="abs">__LOGO_BIG__<div class="name">Catálogo Flash</div>
+  <div class="free">GRATIS · SIN TARJETA</div><div class="url">catalogoflash.com</div><div class="go" id="go">Registrar mi colmado 👉</div></div>
+<div id="cap" class="abs"></div>
+<script>
+const D = __DURS__, LINES = __LINES__, GAP = 0.3, T0 = 0.3;
+const S = []; let tt = T0; for (const d of D) { S.push([tt, tt + d]); tt += d + GAP; }
+const TOTAL = S[S.length - 1][1] + 1.8; window.TOTAL = TOTAL;
+const HEAD = ["¿Fiaos en un <em>cuaderno</em>? 📒", "Cada fiao y <em>abono</em>, guardado", "Caja + <em>factura PDF</em> 🧾", "Te avisa: se acaba el <em>aceite</em>", "Tu catálogo con <em>QR</em> y WhatsApp", "Registra tu <em>colmado</em> gratis"];
+const cl = x => Math.max(0, Math.min(1, x)), eo = x => 1 - Math.pow(1 - cl(x), 3);
+const back = x => { x = cl(x); const c = 1.7; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const $ = id => document.getElementById(id);
+const nb = [["Doña Carmen ....... 350", 0], ["Juan (motor) .. <s>1,200</s> 900", 0], ["Yoli ........ ¿500? ¿600?", 0], ["Rafa ............... 275", 0], ["La vecina <s>.........</s> ??", 0], ["Don Tito ...... <s>80</s> 180", 0]];
+$("lns").innerHTML = nb.map((l, k) => `<div class="ln" style="top:${200 + k * 120}px;transform:rotate(${(k % 2 ? 1 : -1) * 1.5}deg)">${l[0]}</div>`).join("") + `<div class="blot" style="left:380px;top:560px;width:60px;height:40px"></div><div class="blot" style="left:150px;top:900px;width:40px;height:30px"></div>`;
+const debs = [["DC", "Doña Carmen", "3 fiaos · último ayer", "850", "#f59e0b"], ["JM", "Juan (motor)", "abonó RD$ 300", "900", "#3b82f6"], ["YP", "Yoli Pérez", "2 fiaos", "600", "#ec4899"], ["RS", "Rafa Santos", "1 fiao", "275", "#10b981"], ["TT", "Don Tito", "4 fiaos", "850", "#8b5cf6"]];
+$("deb").innerHTML = debs.map((d, k) => `<div class="row"><div class="av" style="background:${d[4]}">${d[0]}</div><div class="nm">${d[1]}<small>${d[2]}</small></div><div class="amt" id="am${k}">RD$ ${d[3]}</div></div>`).join("");
+const tks = [["🍚 Arroz 5 lb", "225"], ["🫒 Aceite 1 L", "210"], ["🥓 Salami 1 lb", "180"], ["🥤 Refresco 2 L", "110"]];
+$("tks").innerHTML = tks.map(x => `<div class="tk"><span>${x[0]}</span><span>RD$ ${x[1]}</span></div>`).join("") + `<div id="ttl"><span>Total</span><span>RD$ 725</span></div>`;
+const inv = [["🍚", "Arroz 5 lb", 42, .84], ["🫘", "Habichuelas", 30, .6], ["🫒", "Aceite 1 L", 3, .06], ["🥓", "Salami", 18, .45], ["🥤", "Refresco 2 L", 25, .55], ["🥚", "Huevos", 60, .9]];
+$("invs").innerHTML = inv.map((x, k) => `<div class="inv${k === 2 ? ' lowc' : ''}" id="iv${k}"><div class="e">${x[0]}</div><div class="nm">${x[1]}<div class="bar"><i style="width:${x[3] * 100}%"></i></div></div><div class="q">${x[2]}</div></div>`).join("");
+const prods = [["🍚", "Arroz 5 lb", "225", "#fde68a"], ["🫒", "Aceite 1 L", "210", "#bbf7d0"], ["🥤", "Refresco 2 L", "110", "#fecaca"], ["🥚", "Huevos (30)", "290", "#e9d5ff"], ["🍞", "Pan sobao", "60", "#fed7aa"], ["🧃", "Jugo 1 L", "95", "#bfdbfe"]];
+$("gp").innerHTML = prods.map(p => `<div class="card"><div class="img" style="background:${p[3]}">${p[0]}</div><div class="n">${p[1]}</div><div class="p">RD$ ${p[2]}</div></div>`).join("");
+let q = ""; let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+for (let y = 0; y < 21; y++) for (let x = 0; x < 21; x++) {
+  const f = (a, b) => x >= a && x < a + 7 && y >= b && y < b + 7; let on = rnd() > 0.5;
+  for (const [a, b] of [[0, 0], [14, 0], [0, 14]]) if (f(a, b)) { const dx = x - a, dy = y - b; on = (dx == 0 || dx == 6 || dy == 0 || dy == 6) || (dx >= 2 && dx <= 4 && dy >= 2 && dy <= 4); }
+  q += `<i style="background:${on ? '#1b1b2e' : 'transparent'}"></i>`;
+}
+$("qrc").innerHTML = q;
+const LINES_W = LINES.map(l => l.split(" "));
+function sh(el, o, tr) { el.style.opacity = o; if (tr !== undefined) el.style.transform = tr; }
+function floatEl(id, on, u, t0, dx, rot, dy = 0) {
+  const el = $(id); if (!on || u < t0) { el.style.opacity = 0; return; }
+  const k = back((u - t0) / 0.5); el.style.opacity = cl((u - t0) / 0.2);
+  el.style.transform = `translate(${dx * (1 - k)}px,${dy * (1 - k) + 6 * Math.sin(u * 3)}px) rotate(${rot * k}deg) scale(${0.7 + 0.3 * k})`;
+}
+function render(t) {
+  let sc = 0; for (let i = 0; i < S.length; i++) if (t >= S[i][0] - GAP / 2) sc = i;
+  const u = t - S[sc][0], hu = t - (S[sc][0] - GAP / 2);
+  $("prog").style.width = (100 * t / TOTAL) + "%";
+  $("b1").style.transform = `translate(${80 * Math.sin(t * 0.6)}px,${60 * Math.cos(t * 0.5)}px)`;
+  $("b2").style.transform = `translate(${-70 * Math.sin(t * 0.4)}px,${50 * Math.cos(t * 0.7)}px)`;
+  $("head").innerHTML = "<span>" + HEAD[sc] + "</span>"; sh($("head"), cl(hu / 0.25), `scale(${0.8 + 0.2 * back(hu / 0.4)})`);
+  const ph = $("phone");
+  if (sc < 5) { const k = eo(t / 0.6); sh(ph, 1, `translateY(${900 * (1 - k)}px)`); }
+  else { const k = eo(hu / 0.5); sh(ph, 1 - k, `translateY(${700 * k}px) scale(${1 - 0.3 * k})`); }
+  for (let i = 0; i < 5; i++) { const el = $("s" + i); if (i === sc) { const k = i === 0 ? 1 : eo(hu / 0.35); sh(el, k, `translateX(${(1 - k) * 90}px)`); } else sh(el, 0); }
+  // s0 notebook lines
+  document.querySelectorAll("#lns .ln").forEach((l, k) => { l.style.opacity = sc === 0 ? cl((u + 0.3 - k * 0.32) / 0.2) : 1; });
+  $("q").style.zIndex = 30; floatEl("q", sc === 0, u, 1.9, 120, -6);
+  // s1 debts
+  document.querySelectorAll("#deb .row").forEach((r, k) => { const a = sc === 1 ? back((hu - 0.2 - k * 0.12) / 0.35) : 1; r.style.transform = `scale(${Math.max(0, a)})`; });
+  const ab = sc === 1 && u > 1.8; $("am0").textContent = ab ? "RD$ 650" : "RD$ 850"; $("am0").style.color = ab ? "#16a34a" : "#dc2626";
+  $("totv").textContent = ab ? "RD$ 3,275" : "RD$ 3,475";
+  floatEl("abono", sc === 1, u, 1.5, 0, 0, 200);
+  // s2 caja
+  document.querySelectorAll("#tks .tk").forEach((r, k) => { const a = sc === 2 ? cl((u - 0.0 - k * 0.25) / 0.2) : 1; r.style.opacity = a; r.style.transform = `translateX(${(1 - a) * -40}px)`; });
+  $("ttl").style.opacity = sc === 2 ? cl((u - 1.0) / 0.2) : 1;
+  $("pay").style.transform = `scale(${sc === 2 && u > 1.45 && u < 1.7 ? 0.94 : 1})`; $("pay").style.background = sc === 2 && u > 1.6 ? "#22c55e" : "#4f46e5"; $("pay").textContent = sc === 2 && u > 1.6 ? "✓ Venta cobrada" : "Cobrar RD$ 725";
+  floatEl("pdf", sc === 2, u, 1.8, 200, 4);
+  // s3 inventario
+  document.querySelectorAll("#invs .inv").forEach((r, k) => { const a = sc === 3 ? back((hu - 0.2 - k * 0.1) / 0.35) : 1; r.style.transform = `scale(${Math.max(0, a)})`; });
+  const low = sc === 3 && u > 0.7; $("iv2").className = "inv" + (low ? " low" : ""); $("iv2").style.transform = low ? `scale(${1 + 0.03 * Math.sin(t * 10)})` : $("iv2").style.transform;
+  floatEl("alert", sc === 3, u, 0.9, 0, 0, 220);
+  // s4 catalog
+  document.querySelectorAll("#gp .card").forEach((c, k) => { const a = sc === 4 ? back((hu - 0.2 - k * 0.1) / 0.35) : 1; c.style.transform = `scale(${Math.max(0, a)})`; });
+  floatEl("qr", sc === 4, u, 0.8, 300, 3);
+  floatEl("wa", sc === 4, u, 2.3, -200, -2);
+  // tap
+  let tp = null; const ctr = el => { const r = el.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
+  if (sc === 2 && u > 1.2 && u < 1.9) tp = [...ctr($("pay")), u - 1.2];
+  else if (sc === 5 && u > 3.0 && u < 4.2) tp = [...ctr($("go")), u - 3.0];
+  if (tp) { const k = tp[2]; sh($("tap"), cl(k / 0.15) * (1 - cl((k - 0.45) / 0.15)), `translate(${tp[0]}px,${tp[1]}px) scale(${1 - 0.25 * Math.sin(cl((k - 0.2) / 0.25) * Math.PI)})`); }
+  else sh($("tap"), 0);
+  if (sc === 5) { const k = back((hu - 0.3) / 0.6); sh($("cta"), cl((hu - 0.3) / 0.3), `scale(${0.6 + 0.4 * k})`); $("go").style.transform = `scale(${1 + 0.05 * Math.sin(t * 8)})`; }
+  else sh($("cta"), 0);
+  const li = S.findIndex(([a, b]) => t >= a - 0.05 && t <= b + 0.15);
+  if (li < 0) { $("cap").innerHTML = ""; return; }
+  const w = LINES_W[li], f = cl((t - S[li][0]) / (S[li][1] - S[li][0]));
+  const tot = w.reduce((s, x) => s + x.length + 1, 0); let acc = 0, cur = -1;
+  for (let k = 0; k < w.length; k++) { if (f * tot >= acc) cur = k; acc += w[k].length + 1; }
+  const c0 = Math.floor(cur / 6) * 6, chunk = w.slice(c0, c0 + 6);
+  $("cap").innerHTML = chunk.map((x, k) => `<span class="${c0 + k <= cur ? 'on' : ''} ${c0 + k === cur ? 'cur' : ''}">${x}</span>`).join(" ");
+}
+window.render = render;
+</script></body></html>
