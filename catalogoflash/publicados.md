@@ -5,3 +5,4 @@
 | 2026-12-08 | promo1 | función destacada | cuaderno → catálogo, caja, inventario, fiaos (logo genérico, antes de la regla de marca) | 1414600898409906_122117531319541802 |
 | 2026-12-08 | aprende | Aprende | presentación de la sección Aprende (videotutoriales) | 1414600898409906_122117533491541802 |
 | 2026-12-08 | precio | dolor / humor dominicano | "¿precio?" 40 veces por WhatsApp → un enlace al catálogo, pedidos por WhatsApp y QR | 1414600898409906_122117696691541802 |
+| 2026-12-09 | colmado | serie por tipo de negocio | colmado: fiaos del cuaderno → cuentas por cobrar con abonos, caja con factura PDF, aviso de inventario, catálogo con QR y pedidos por WhatsApp | 1414600898409906_122118038403541802 |
