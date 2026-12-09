@@ -29,3 +29,5 @@ Datos verificados (NASA science.nasa.gov/saturn/facts + BBC Sky at Night):
 - 274 lunas confirmadas (NASA, mar-2025), más que Júpiter (~95) + Urano + Neptuno + Marte + Tierra juntos.
 
 Pendiente (si rinde >2,000): "5 datos de Júpiter que parecen mentira" como continuación del formato.
+
+Publicado: reel 1435532686314540_122116158897547810 (video 1149869807771679), 9-dic 7:5x a.m. RD.
