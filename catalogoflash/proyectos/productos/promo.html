@@ -1,0 +1,227 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:IB;src:url(../../../engine/fonts/InterDisplay-Black.otf)}
+@font-face{font-family:IE;src:url(../../../engine/fonts/InterDisplay-ExtraBold.otf)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0a0f24}
+body{font-family:IE,sans-serif;color:#fff;position:relative}
+#bg{position:absolute;inset:0;background:radial-gradient(1200px 900px at 50% 40%,#2b2a8a 0%,#141a4a 45%,#080c1e 100%)}
+#grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 2px,transparent 2px),linear-gradient(90deg,rgba(255,255,255,.05) 2px,transparent 2px);background-size:90px 90px}
+.blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55}
+.abs{position:absolute}
+#brand{left:50%;top:70px;transform:translateX(-50%);display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.18);padding:14px 30px;border-radius:60px;font-size:36px;font-family:IB;white-space:nowrap}
+#head{left:50px;right:50px;top:180px;height:250px;display:flex;align-items:center;justify-content:center;text-align:center;font-family:IB;font-size:84px;line-height:1.04;letter-spacing:-1px;text-shadow:0 8px 30px rgba(0,0,0,.45)}
+#head em{font-style:normal;color:#ffd23f}
+#phone{left:260px;top:460px;width:560px;height:1110px;border-radius:74px;background:#0c0c14;padding:16px;box-shadow:0 40px 120px rgba(0,0,0,.6),0 0 0 4px #3a3a52,inset 0 0 0 2px #222}
+#screen{position:relative;width:100%;height:100%;border-radius:60px;overflow:hidden;background:#f4f5fb;color:#1b1b2e}
+#notch{position:absolute;left:50%;top:14px;width:150px;height:36px;margin-left:-75px;background:#0c0c14;border-radius:20px;z-index:20}
+.scr{position:absolute;inset:0;opacity:0}
+.appbar{height:180px;background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;padding:76px 32px 0;font-size:34px;font-family:IB}
+.appbar small{display:block;font-family:IE;font-size:22px;opacity:.85;margin-top:4px}
+.mods{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;padding:26px}
+.mod{background:#fff;border-radius:22px;height:140px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-size:19px;color:#333;box-shadow:0 6px 18px rgba(30,30,80,.1)}
+.mod span{font-size:50px}
+.qm{position:absolute;font-family:IB;font-size:120px;color:#ffd23f;text-shadow:0 10px 30px rgba(0,0,0,.5);z-index:35}
+.menu{padding:20px 0}
+.mi{display:flex;align-items:center;gap:20px;padding:22px 34px;font-size:28px;color:#333}
+.mi span{font-size:34px;width:44px;text-align:center}
+.mi.hl{background:linear-gradient(90deg,#ffd23f,#ffb020);color:#1b1450;font-family:IB;border-radius:0 40px 40px 0;margin-right:40px}
+.vc{display:flex;gap:18px;align-items:center;margin:18px 24px;background:#fff;border-radius:22px;padding:16px;box-shadow:0 6px 18px rgba(30,30,80,.1)}
+.th{width:150px;height:96px;border-radius:16px;display:flex;align-items:center;justify-content:center;position:relative;font-size:44px}
+.th i{position:absolute;right:8px;bottom:6px;font-style:normal;background:rgba(0,0,0,.7);color:#fff;font-size:16px;padding:2px 8px;border-radius:8px;font-family:IB}
+.vc .tt{font-family:IB;font-size:24px}
+.vc .ss{font-size:18px;color:#777;margin-top:4px}
+.play{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.9);display:flex;align-items:center;justify-content:center;font-size:20px;color:#4f46e5;position:absolute}
+#player{margin:26px 24px;height:420px;border-radius:26px;background:#141a4a;position:relative;overflow:hidden}
+#pbar{position:absolute;left:24px;right:24px;bottom:24px;height:12px;border-radius:6px;background:rgba(255,255,255,.25)}
+#pbar i{display:block;height:100%;width:0;border-radius:6px;background:#ffd23f}
+#mini{position:absolute;left:60px;top:50px;width:380px;height:280px;border-radius:20px;background:#f4f5fb;padding:20px}
+.mrow{height:46px;border-radius:12px;background:#fff;margin-bottom:12px;display:flex;align-items:center;padding:0 16px;font-size:20px;color:#333;box-shadow:0 3px 10px rgba(0,0,0,.08)}
+#mbtn{height:50px;border-radius:14px;background:#22c55e;color:#fff;font-family:IB;font-size:22px;display:flex;align-items:center;justify-content:center}
+.step{margin:14px 24px;padding:18px 22px;background:#fff;border-radius:20px;font-size:23px;display:flex;gap:16px;align-items:center;box-shadow:0 4px 12px rgba(30,30,80,.08)}
+.step b{width:44px;height:44px;border-radius:50%;background:#4f46e5;color:#fff;font-family:IB;display:flex;align-items:center;justify-content:center;flex:none}
+.float{position:absolute;z-index:30}
+#check{left:600px;top:900px;width:430px;background:#fff;color:#1b1b2e;border-radius:30px;padding:30px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+#check .ci{display:flex;gap:16px;align-items:center;font-size:30px;padding:10px 0;font-family:IB}
+#check .ci span{width:48px;height:48px;border-radius:50%;background:#22c55e;color:#fff;display:flex;align-items:center;justify-content:center;font-size:30px}
+#ready{left:540px;top:1420px;transform:translateX(-50%);background:#22c55e;color:#fff;font-family:IB;font-size:44px;padding:22px 40px;border-radius:30px;white-space:nowrap;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+#tap{left:0;top:0;width:110px;height:110px;margin:-55px 0 0 -55px;border-radius:50%;border:8px solid rgba(255,255,255,.95);background:rgba(255,255,255,.25);z-index:40}
+#cta{left:0;right:0;top:500px;display:flex;flex-direction:column;align-items:center;gap:34px;opacity:0}
+#cta .name{font-family:IB;font-size:110px;letter-spacing:-2px}
+#cta .free{background:#22c55e;color:#fff;font-family:IB;font-size:44px;padding:18px 40px;border-radius:50px}
+#cta .url{font-family:IB;font-size:64px;color:#ffd23f}
+#cta .ap{background:rgba(255,255,255,.12);border:3px solid #ffd23f;font-family:IB;font-size:42px;padding:20px 40px;border-radius:30px}
+#cta .go{background:#fff;color:#4f46e5;font-family:IB;font-size:44px;padding:30px 54px;border-radius:40px;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+#cap{left:60px;right:60px;top:1640px;text-align:center;font-family:IB;font-size:58px;line-height:1.15;text-shadow:0 4px 14px rgba(0,0,0,.8)}
+#cap span{opacity:0}
+#cap span.on{opacity:1}
+#cap span.cur{color:#ffd23f}
+#prog{left:0;top:0;height:10px;background:#ffd23f}
+.plist{padding:10px 0}
+.pi{display:flex;align-items:center;gap:18px;margin:14px 24px;background:#fff;border-radius:22px;padding:14px 18px;box-shadow:0 6px 18px rgba(30,30,80,.1);font-size:24px}
+.pi .ph{width:80px;height:80px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:46px;flex:none}
+.pi .nm{font-family:IB;font-size:25px}.pi .pr{font-size:21px;color:#4f46e5;font-family:IB;margin-top:4px}
+.empty{margin:120px 40px 0;text-align:center;font-size:28px;color:#888}
+.empty div{font-size:110px;margin-bottom:20px;opacity:.5}
+.addb{position:absolute;right:30px;bottom:40px;background:#22c55e;color:#fff;font-family:IB;font-size:30px;padding:22px 34px;border-radius:40px;box-shadow:0 10px 30px rgba(34,197,94,.45)}
+.fld{margin:16px 26px 0;font-size:21px;color:#777}
+.inp{margin:8px 26px 0;height:70px;border-radius:16px;background:#fff;border:3px solid #e2e4f0;display:flex;align-items:center;padding:0 20px;font-size:28px;color:#1b1b2e;font-family:IB}
+.inp.on{border-color:#4f46e5}
+#photo{margin:10px 26px 0;height:220px;border-radius:20px;border:3px dashed #c7c9dc;display:flex;align-items:center;justify-content:center;font-size:26px;color:#999;position:relative;overflow:hidden}
+#photo .im{position:absolute;inset:0;background:#fde68a;display:flex;align-items:center;justify-content:center;font-size:130px;opacity:0}
+#save{margin:26px 26px 0;height:80px;border-radius:20px;background:#4f46e5;color:#fff;font-family:IB;font-size:32px;display:flex;align-items:center;justify-content:center}
+.chips{display:flex;gap:12px;padding:22px 24px 6px;flex-wrap:wrap}
+.chip{padding:12px 22px;border-radius:30px;background:#fff;font-size:23px;font-family:IB;color:#4f46e5;border:3px solid #c7c9f5}
+.chip.on{background:#4f46e5;color:#fff;border-color:#4f46e5}
+.cath{margin:18px 28px 0;font-family:IB;font-size:24px;color:#4f46e5}
+.cbar{height:200px;background:linear-gradient(135deg,#ff8a00,#ffd23f);color:#1b1450;padding:80px 30px 0;font-family:IB;font-size:34px}
+.cbar small{display:block;font-family:IE;font-size:21px;margin-top:4px}
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:22px}
+.cc{background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 6px 18px rgba(30,30,80,.1)}
+.cc .ci2{height:130px;display:flex;align-items:center;justify-content:center;font-size:70px}
+.cc .cn{padding:10px 14px 0;font-family:IB;font-size:21px}.cc .cp{padding:2px 14px 14px;font-size:20px;color:#16a34a;font-family:IB}
+#wa{left:560px;top:1180px;width:460px;background:#25d366;color:#fff;border-radius:30px;padding:26px 30px;font-family:IB;font-size:32px;box-shadow:0 30px 80px rgba(0,0,0,.5);line-height:1.2}
+#wa small{display:block;font-family:IE;font-size:24px;opacity:.95;margin-top:6px}
+#saved{left:540px;top:1420px;background:#22c55e;color:#fff;font-family:IB;font-size:44px;padding:22px 40px;border-radius:30px;white-space:nowrap;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+#tag{left:30px;top:1390px;width:400px;background:#fff;color:#1b1b2e;border-radius:30px;padding:26px;box-shadow:0 30px 80px rgba(0,0,0,.5);font-family:IB;font-size:30px}
+#tag div{padding:8px 0}
+#vt{left:540px;top:1440px;background:#fff;color:#1b1450;font-family:IB;font-size:34px;padding:22px 32px;border-radius:30px;box-shadow:0 20px 50px rgba(0,0,0,.45);white-space:nowrap}
+</style></head><body>
+<div id="bg"></div><div id="grid"></div>
+<div class="blob" id="b1" style="width:600px;height:600px;background:#7c3aed;left:-150px;top:300px"></div>
+<div class="blob" id="b2" style="width:500px;height:500px;background:#ff8a00;right:-180px;top:1100px;opacity:.3"></div>
+<div id="prog" class="abs"></div>
+<div id="brand" class="abs">__LOGO_CHIP__Catálogo Flash</div>
+<div id="head" class="abs"></div>
+
+<div id="phone" class="abs"><div id="screen"><div id="notch"></div>
+  <div class="scr" id="s0">
+    <div class="appbar">📦 Productos<small>Tienda La Esquina</small></div>
+    <div class="empty"><div>📦</div>Todavía no tienes productos</div>
+  </div>
+  <div class="scr" id="s1">
+    <div class="appbar">📦 Productos<small>Tienda La Esquina</small></div>
+    <div class="empty"><div>📦</div>Todavía no tienes productos</div>
+    <div class="addb" id="add">＋ Agregar</div>
+  </div>
+  <div class="scr" id="s2">
+    <div class="appbar">Nuevo producto<small>Productos</small></div>
+    <div class="fld">Nombre</div><div class="inp" id="i1"></div>
+    <div class="fld">Precio</div><div class="inp" id="i2"></div>
+    <div class="fld">Foto</div><div id="photo">📷 Agregar foto<div class="im" id="im">🧃</div></div>
+    <div id="save">Guardar</div>
+  </div>
+  <div class="scr" id="s3">
+    <div class="appbar">🗂️ Categorías<small>Tienda La Esquina</small></div>
+    <div class="chips"><div class="chip" id="c1">🥤 Bebidas</div><div class="chip" id="c2">🧼 Limpieza</div><div class="chip" id="c3">🍪 Picaderas</div></div>
+    <div class="cath" id="h1">🥤 Bebidas</div>
+    <div class="pi g1"><div class="ph" style="background:#fde68a">🧃</div><div><div class="nm">Jugo de chinola</div><div class="pr">RD$ 75</div></div></div>
+    <div class="pi g1"><div class="ph" style="background:#bfdbfe">💧</div><div><div class="nm">Agua 20 oz</div><div class="pr">RD$ 35</div></div></div>
+    <div class="cath" id="h2">🧼 Limpieza</div>
+    <div class="pi g2"><div class="ph" style="background:#bbf7d0">🧴</div><div><div class="nm">Detergente líquido</div><div class="pr">RD$ 180</div></div></div>
+    <div class="pi g2"><div class="ph" style="background:#e9d5ff">🧽</div><div><div class="nm">Esponja doble</div><div class="pr">RD$ 40</div></div></div>
+  </div>
+  <div class="scr" id="s4">
+    <div class="cbar">Tienda La Esquina<small>Catálogo · haz tu pedido</small></div>
+    <div class="cgrid">
+      <div class="cc"><div class="ci2" style="background:#fde68a">🧃</div><div class="cn">Jugo de chinola</div><div class="cp">RD$ 75</div></div>
+      <div class="cc"><div class="ci2" style="background:#bfdbfe">💧</div><div class="cn">Agua 20 oz</div><div class="cp">RD$ 35</div></div>
+      <div class="cc"><div class="ci2" style="background:#bbf7d0">🧴</div><div class="cn">Detergente</div><div class="cp">RD$ 180</div></div>
+      <div class="cc"><div class="ci2" style="background:#e9d5ff">🧽</div><div class="cn">Esponja doble</div><div class="cp">RD$ 40</div></div>
+    </div>
+  </div>
+  <div class="scr" id="s5">
+    <div class="appbar">🎓 Aprende<small>Videotutoriales</small></div>
+    <div id="player"><div id="mini"><div class="mrow" id="m1">📦 Jugo de chinola</div><div class="mrow" id="m2">💲 Precio: RD$ 75</div><div class="mrow" id="m3">📷 Foto agregada ✓</div><div id="mbtn">Guardar</div></div><div id="pbar"><i id="pb"></i></div></div>
+    <div class="step"><b>1</b>Entra a Productos</div>
+    <div class="step"><b>2</b>Nombre, precio y foto</div>
+    <div class="step"><b>3</b>Ponle su categoría</div>
+  </div>
+</div></div>
+
+<div class="qm" id="q1">?</div><div class="qm" id="q2">?</div><div class="qm" id="q3">?</div>
+<div id="saved" class="float">✓ Producto guardado</div>
+<div id="tag" class="float"><div>🥤 Bebidas</div><div>🧼 Limpieza</div><div>🍪 Picaderas</div></div>
+<div id="wa" class="float">💬 Compártelo por WhatsApp<small>Tus clientes ven precios y te piden</small></div>
+<div id="vt" class="float">▶ «Sube tus productos»</div>
+<div id="tap" class="float"></div>
+
+<div id="cta" class="abs">__LOGO_BIG__<div class="name">Catálogo Flash</div>
+  <div class="free">GRATIS · SIN TARJETA</div><div class="url">catalogoflash.com</div>
+  <div class="ap">🎓 Busca «Aprende» en la plataforma</div><div class="go" id="go">Crear mi cuenta 👉</div></div>
+
+<div id="cap" class="abs"></div>
+<script>
+const D = __DURS__, LINES = __LINES__, GAP = 0.3, T0 = 0.3;
+const S = []; let tt = T0; for (const d of D) { S.push([tt, tt + d]); tt += d + GAP; }
+const TOTAL = S[S.length - 1][1] + 1.8; window.TOTAL = TOTAL;
+const HEAD = ["¿Cómo subo mis <em>productos</em>? 🤔", "Entra a <em>Productos</em> 📦", "Nombre, <em>precio</em> y foto", "Ordénalos por <em>categorías</em>", "Salen en tu <em>catálogo</em> 🛍️", "Videotutorial en <em>Aprende</em> 🎓", "Empieza <em>gratis</em> hoy"];
+const cl = x => Math.max(0, Math.min(1, x)), eo = x => 1 - Math.pow(1 - cl(x), 3);
+const back = x => { x = cl(x); const c = 1.7; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const $ = id => document.getElementById(id);
+const LW = LINES.map(l => l.split(" "));
+function sh(el, o, tr) { el.style.opacity = o; if (tr !== undefined) el.style.transform = tr; }
+function floatEl(id, on, u, t0, dx, rot, dy = 0, extra = "") {
+  const el = $(id); if (!on || u < t0) { el.style.opacity = 0; return; }
+  const k = back((u - t0) / 0.5); el.style.opacity = cl((u - t0) / 0.2);
+  el.style.transform = `${extra} translate(${dx * (1 - k)}px,${dy * (1 - k) + 6 * Math.sin(u * 3)}px) rotate(${rot * k}deg) scale(${0.7 + 0.3 * k})`;
+}
+function typed(s, p) { return s.slice(0, Math.floor(s.length * cl(p))); }
+function render(t) {
+  let sc = 0; for (let i = 0; i < S.length; i++) if (t >= S[i][0] - GAP / 2) sc = i;
+  const u = t - S[sc][0], hu = t - (S[sc][0] - GAP / 2);
+  $("prog").style.width = (100 * t / TOTAL) + "%";
+  $("b1").style.transform = `translate(${80 * Math.sin(t * 0.6)}px,${60 * Math.cos(t * 0.5)}px)`;
+  $("b2").style.transform = `translate(${-70 * Math.sin(t * 0.4)}px,${50 * Math.cos(t * 0.7)}px)`;
+  $("head").innerHTML = "<span>" + HEAD[sc] + "</span>"; sh($("head"), cl(hu / 0.25), `scale(${0.8 + 0.2 * back(hu / 0.4)})`);
+  const ph = $("phone");
+  if (sc < 6) { const k = eo(t / 0.6); sh(ph, 1, `translateY(${900 * (1 - k)}px)`); }
+  else { const k = eo(hu / 0.5); sh(ph, 1 - k, `translateY(${700 * k}px) scale(${1 - 0.3 * k})`); }
+  const map = [0, 1, 2, 3, 4, 5, 5];
+  ["s0", "s1", "s2", "s3", "s4", "s5"].forEach((id, k) => { const on = map[sc] === k; const keep = sc === 6 || (sc === 1); const a = on ? (keep ? 1 : cl(hu / 0.2)) : 0; sh($(id), a, `translateX(${on && !keep ? (1 - eo(hu / 0.3)) * 60 : 0}px)`); });
+  // s0: signos de pregunta
+  [[200, 640, 0.9], [860, 760, 1.3], [180, 1150, 1.7]].forEach(([x, y, t0], k) => {
+    const el = $("q" + (k + 1)); if (sc === 0 && t > t0) { const a = back((t - t0) / 0.4); sh(el, 1, `translate(${x}px,${y + 10 * Math.sin(t * 4 + k)}px) rotate(${(k - 1) * 14 + 6 * Math.sin(t * 3 + k)}deg) scale(${a})`); } else sh(el, 0);
+  });
+  // s1: botón agregar
+  const ad = sc === 1 ? back((u - 0.2) / 0.4) : 0; $("add").style.transform = `scale(${Math.max(0, ad) * (u > 2.0 && u < 2.3 ? 0.9 : 1)})`;
+  // s2: formulario
+  const fu = sc === 2 ? u : 0;
+  $("i1").textContent = typed("Jugo de chinola", (fu - 0.2) / 0.7); $("i1").classList.toggle("on", fu > 0.2 && fu < 1.0);
+  $("i2").textContent = fu > 1.0 ? "RD$ " + typed("75", (fu - 1.0) / 0.3) : ""; $("i2").classList.toggle("on", fu > 1.0 && fu < 1.4);
+  sh($("im"), cl((fu - 1.45) / 0.25), `scale(${0.6 + 0.4 * back((fu - 1.45) / 0.4)})`);
+  $("save").style.transform = `scale(${fu > 2.0 && fu < 2.25 ? 0.93 : 1})`;
+  floatEl("saved", sc === 2, u, 2.2, 0, 0, 80, "translateX(-50%)");
+  // s3: categorías
+  ["c1", "c2", "c3"].forEach((id, k) => { const a = sc === 3 ? back((u - 0.2 - k * 0.25) / 0.35) : 1; $(id).style.transform = `scale(${Math.max(0, a)})`; $(id).classList.toggle("on", sc === 3 && ((k === 0 && u > 1.2 && u < 2.4) || (k === 1 && u > 2.4))); });
+  [["h1", ".g1", 1.2], ["h2", ".g2", 2.4]].forEach(([h, g, t0]) => { const a = sc === 3 ? eo((u - t0) / 0.35) : 0; sh($(h), a); document.querySelectorAll("#s3 " + g).forEach((e, k) => { const b = sc === 3 ? eo((u - t0 - 0.15 - k * 0.15) / 0.35) : 0; sh(e, b, `translateX(${(1 - b) * 120}px)`); }); });
+  floatEl("tag", sc === 3, u, 0.4, -200, -3);
+  // s4: catálogo
+  document.querySelectorAll("#s4 .cc").forEach((c, k) => { const a = sc === 4 ? back((u - 0.2 - k * 0.15) / 0.4) : 1; c.style.transform = `scale(${Math.max(0, a)})`; });
+  floatEl("wa", sc === 4, u, 1.3, 200, 3);
+  // s5: aprende
+  const pu = sc === 5 ? u : sc === 6 ? 3.8 : 0;
+  $("pb").style.width = (100 * cl(pu / 4)) + "%";
+  ["m1", "m2", "m3"].forEach((id, k) => sh($(id), cl((pu - 0.4 - k * 0.5) / 0.3)));
+  document.querySelectorAll("#s5 .step").forEach((s, k) => { const a = sc >= 5 ? eo((pu - 0.6 - k * 0.5) / 0.35) : 0; sh(s, a, `translateY(${(1 - a) * 40}px)`); });
+  floatEl("vt", sc === 5, u, 0.5, 200, -3, 0, "translateX(-50%)");
+  // tap
+  let tp = null;
+  if (sc === 1 && u > 1.6 && u < 2.6) { const r = $("add").getBoundingClientRect(); tp = [r.left + r.width / 2, r.top + r.height / 2, u - 1.6]; }
+  if (sc === 2 && u > 1.7 && u < 2.6) { const r = $("save").getBoundingClientRect(); tp = [r.left + r.width / 2, r.top + r.height / 2, u - 1.7]; }
+  if (sc === 6 && u > 3.2 && u < 4.3) { const r = $("go").getBoundingClientRect(); tp = [r.left + r.width / 2, r.top + r.height / 2, u - 3.2]; }
+  if (tp) { const k = tp[2]; sh($("tap"), cl(k / 0.15) * (1 - cl((k - 0.7) / 0.2)), `translate(${tp[0]}px,${tp[1]}px) scale(${1 - 0.25 * Math.sin(cl((k - 0.3) / 0.3) * Math.PI)})`); }
+  else sh($("tap"), 0);
+  if (sc === 6) { const k = back((hu - 0.3) / 0.6); sh($("cta"), cl((hu - 0.3) / 0.3), `scale(${0.6 + 0.4 * k})`); $("go").style.transform = `scale(${1 + 0.05 * Math.sin(t * 8)})`; }
+  else sh($("cta"), 0);
+  const li = S.findIndex(([a, b]) => t >= a - 0.05 && t <= b + 0.15);
+  if (li < 0) { $("cap").innerHTML = ""; return; }
+  const w = LW[li], f = cl((t - S[li][0]) / (S[li][1] - S[li][0]));
+  const tot = w.reduce((s, x) => s + x.length + 1, 0); let acc = 0, cur = -1;
+  for (let k = 0; k < w.length; k++) { if (f * tot >= acc) cur = k; acc += w[k].length + 1; }
+  const c0 = Math.floor(cur / 6) * 6, chunk = w.slice(c0, c0 + 6);
+  $("cap").innerHTML = chunk.map((x, k) => `<span class="${c0 + k <= cur ? 'on' : ''} ${c0 + k === cur ? 'cur' : ''}">${x}</span>`).join(" ");
+}
+window.render = render;
+</script></body></html>
