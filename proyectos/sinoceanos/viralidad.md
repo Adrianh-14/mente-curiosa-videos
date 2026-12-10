@@ -27,3 +27,4 @@ Datos verificados:
 - Dorsal oceánica: cordillera de ~65,000 km, la más larga (RMG; NOAA).
 - Mauna Kea: ~10,211 m desde su base en el fondo marino vs Everest 8,848 m (USGS "How big are Hawaiian volcanoes?").
 - El océano produce ~50 % del oxígeno de la Tierra, sobre todo el plancton (RMG; NOAA).
+Publicado: reel 1435532686314540_122116702407547810 (video 920909117716656), 10-dic ~5:50 p.m. RD.
