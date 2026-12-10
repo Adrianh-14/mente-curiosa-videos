@@ -29,3 +29,5 @@ Datos verificados:
 - Si se derritiera: ≈58 m de subida del mar (NSIDC); AAD: "casi 60 m". 20 pisos ≈ 60 m.
 
 Pendiente (si rinde >2,000): "¿Qué pasaría si la Antártida se derritiera?" (idea #4) como continuación natural.
+
+Publicado: reel 1435532686314540_122116524051547810 (video 1209709555060699), 10-dic ~7:55 a.m. RD.
