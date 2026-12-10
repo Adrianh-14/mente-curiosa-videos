@@ -28,3 +28,5 @@ Datos verificados:
 - Vientos de más de 2,000 km/h, los más rápidos del sistema solar (NASA: >2,000 km/h, 9× los más fuertes de la Tierra ~400 km/h; Space.com: hasta 2,400 km/h; Britannica: ~2,520 km/h).
 - 1 año = ~165 años terrestres (NASA; Space.com).
 - Lluvia de diamantes a más de 8,000 km (5,000 millas) bajo la superficie (SLAC 2017, experimento que la recreó; Eos 2017).
+
+Publicado: reel 1435532686314540_122116584963547810 (video 1823502842273435), 10-dic ~11:55 a.m. RD.
