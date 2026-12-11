@@ -7,3 +7,4 @@
 | 2026-12-08 | precio | dolor / humor dominicano | "¿precio?" 40 veces por WhatsApp → un enlace al catálogo, pedidos por WhatsApp y QR | 1414600898409906_122117696691541802 |
 | 2026-12-09 | colmado | serie por tipo de negocio | colmado: fiaos del cuaderno → cuentas por cobrar con abonos, caja con factura PDF, aviso de inventario, catálogo con QR y pedidos por WhatsApp | 1414600898409906_122118038403541802 |
 | 2026-12-10 | productos | Aprende | módulo Productos y Categorías: subir nombre, precio y foto, ordenar por categorías, salen en el catálogo para compartir por WhatsApp; videotutorial en Aprende | 1414600898409906_122118382023541802 |
+| 2026-12-11 | errores | consejo de negocio | "3 errores que te hacen perder dinero": fiar sin anotar, no saber qué se acabó, vender sin factura → cuentas por cobrar con abonos, aviso de inventario, factura PDF con tu logo | 1414600898409906_122118675117541802 |
