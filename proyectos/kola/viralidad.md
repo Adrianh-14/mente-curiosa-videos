@@ -31,3 +31,5 @@ Datos verificados:
 - Perforación desde 1970 hasta 1989 (profundidad máxima) (Wikipedia).
 
 Parte 2 planeada (solo si pasa de 2,000 reproducciones en 3 días): "Supongamos que sigues excavando hasta el centro de la Tierra" — revela los ~19 años, manto a miles de °C, núcleo tan caliente como la superficie del Sol.
+
+Publicado: reel 1435532686314540_122117053359547810 (video 1812201426668034), 11-dic ~12:00 p.m. RD.
