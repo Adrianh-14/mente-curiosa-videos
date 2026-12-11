@@ -30,3 +30,5 @@ Datos verificados:
 - Hasta ~150 por hora en condiciones ideales (NASA; Star Walk; Wikipedia: 120-160). Pico 2026: noche del 13 al 14 de dic (NASA; Star Walk).
 
 Pendiente: si rinde >2,000, "¿Qué pasaría si un meteorito cayera en tu ciudad?" o "5 datos del Sol" como seguimiento espacial.
+
+Publicado: reel 1435532686314540_122116937133547810 (video 1154687534012554), 11-dic ~8:00 a.m. RD.
