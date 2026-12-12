@@ -28,4 +28,4 @@ Datos verificados:
 - 2/3 de las neuronas en los brazos (Smithsonian; NHM).
 - Saborea con las ventosas: receptores quimiotáctiles (Harvard Gazette / Cell 2020; Science News).
 
-Publicado: reel 1435532686314540_122117316795547810 (video 1688245956299926), 12-dic ~8:10 a.m. RD.
+Publicado: reel 1435532686314540_122117316795547810 (video 1688245956299926), 12-dic ~7:43 a.m. RD.
