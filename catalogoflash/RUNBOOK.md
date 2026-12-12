@@ -65,11 +65,12 @@ Windsor `execute_action`: connector `facebook_organic`, account `141460089840990
 <gancho de 1 línea con 1-2 emojis>
 <1-2 líneas con el beneficio>
 
-⚡ GRATIS y sin tarjeta 👉 https://catalogoflash.com
+📝 Regístrate GRATIS aquí (sin tarjeta, en 1 minuto) 👉 https://catalogoflash.com
 🎓 ¿Dudas? Mira los videotutoriales en la sección Aprende.
 <pregunta para comentar> 👇
 #catalogoflash #emprendedoresrd #negociosrd #republicadominicana #pymes #<2-3 del tema>
 ```
+**Obligatorio (pedido de Adrian, 11-dic-2026):** la descripción SIEMPRE debe decir claramente que ese enlace es para **registrarse** (ej. "Regístrate GRATIS aquí 👉 https://catalogoflash.com"). No basta con poner el link solo.
 
 ## 8. Cierre
 - Agrega una línea a `catalogoflash/publicados.md`: `| fecha | nombre | pilar | tema | id del reel |`.
