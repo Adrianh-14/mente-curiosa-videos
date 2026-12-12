@@ -31,3 +31,5 @@ Datos verificados (2 fuentes):
 - Piedras del Racetrack de hasta ~320 kg (700 lb) movidas por placas de hielo finas y viento (NPS "Mystery solved"; búsqueda Scripps/Smithsonian).
 
 Parte 2 planeada (solo si pasa de 2,000 reproducciones en 3 días): "Supongamos que pasas la NOCHE en el Valle de la Muerte" — revela cuántas horas aguanta una persona sin agua (solo si se verifica con fuentes seguras), dunas cantantes, flores del desierto tras la lluvia.
+
+Publicado: reel 1435532686314540_122117390343547810 (video 1403207935046264), 12-dic.
