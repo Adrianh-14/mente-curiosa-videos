@@ -29,3 +29,5 @@ Datos verificados:
 - ADN total ≈ 2×10¹³ m = 20,000 millones de km (Physics Factbook) ≈ "dos veces el diámetro del sistema solar" (Science Focus). Plutón está a ~5,900 millones de km → ida y vuelta (~11,800 millones) cabe con holgura.
 
 Sin Parte 2 (no es serie).
+
+Publicado: reel 1435532686314540_122117492805547810 (video 1156135573962916), 12-dic.
