@@ -1,0 +1,259 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:IB;src:url(../../../engine/fonts/InterDisplay-Black.otf)}
+@font-face{font-family:IE;src:url(../../../engine/fonts/InterDisplay-ExtraBold.otf)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0a0f24}
+body{font-family:IE,sans-serif;color:#fff;position:relative}
+#bg{position:absolute;inset:0;background:radial-gradient(1200px 900px at 50% 40%,#2b2a8a 0%,#141a4a 45%,#080c1e 100%)}
+#grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 2px,transparent 2px),linear-gradient(90deg,rgba(255,255,255,.05) 2px,transparent 2px);background-size:90px 90px}
+.blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55}
+.abs{position:absolute}
+#brand{left:50%;top:70px;transform:translateX(-50%);display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.18);padding:14px 30px;border-radius:60px;font-size:36px;font-family:IB;white-space:nowrap}
+#head{left:50px;right:50px;top:180px;height:250px;display:flex;align-items:center;justify-content:center;text-align:center;font-family:IB;font-size:84px;line-height:1.04;letter-spacing:-1px;text-shadow:0 8px 30px rgba(0,0,0,.45)}
+#head em{font-style:normal;color:#ffd23f}
+#phone{left:260px;top:460px;width:560px;height:1110px;border-radius:74px;background:#0c0c14;padding:16px;box-shadow:0 40px 120px rgba(0,0,0,.6),0 0 0 4px #3a3a52,inset 0 0 0 2px #222}
+#screen{position:relative;width:100%;height:100%;border-radius:60px;overflow:hidden;background:#f4f5fb;color:#1b1b2e}
+#notch{position:absolute;left:50%;top:14px;width:150px;height:36px;margin-left:-75px;background:#0c0c14;border-radius:20px;z-index:20}
+.scr{position:absolute;inset:0;opacity:0}
+.appbar{height:180px;background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;padding:76px 32px 0;font-size:34px;font-family:IB}
+.appbar small{display:block;font-family:IE;font-size:22px;opacity:.85;margin-top:4px}
+.mods{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;padding:26px}
+.mod{background:#fff;border-radius:22px;height:140px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-size:19px;color:#333;box-shadow:0 6px 18px rgba(30,30,80,.1)}
+.mod span{font-size:50px}
+.qm{position:absolute;font-family:IB;font-size:120px;color:#ffd23f;text-shadow:0 10px 30px rgba(0,0,0,.5);z-index:35}
+.menu{padding:20px 0}
+.mi{display:flex;align-items:center;gap:20px;padding:22px 34px;font-size:28px;color:#333}
+.mi span{font-size:34px;width:44px;text-align:center}
+.mi.hl{background:linear-gradient(90deg,#ffd23f,#ffb020);color:#1b1450;font-family:IB;border-radius:0 40px 40px 0;margin-right:40px}
+.vc{display:flex;gap:18px;align-items:center;margin:18px 24px;background:#fff;border-radius:22px;padding:16px;box-shadow:0 6px 18px rgba(30,30,80,.1)}
+.th{width:150px;height:96px;border-radius:16px;display:flex;align-items:center;justify-content:center;position:relative;font-size:44px}
+.th i{position:absolute;right:8px;bottom:6px;font-style:normal;background:rgba(0,0,0,.7);color:#fff;font-size:16px;padding:2px 8px;border-radius:8px;font-family:IB}
+.vc .tt{font-family:IB;font-size:24px}
+.vc .ss{font-size:18px;color:#777;margin-top:4px}
+.play{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.9);display:flex;align-items:center;justify-content:center;font-size:20px;color:#4f46e5;position:absolute}
+#player{margin:26px 24px;height:420px;border-radius:26px;background:#141a4a;position:relative;overflow:hidden}
+#pbar{position:absolute;left:24px;right:24px;bottom:24px;height:12px;border-radius:6px;background:rgba(255,255,255,.25)}
+#pbar i{display:block;height:100%;width:0;border-radius:6px;background:#ffd23f}
+#mini{position:absolute;left:60px;top:50px;width:380px;height:280px;border-radius:20px;background:#f4f5fb;padding:20px}
+.mrow{height:46px;border-radius:12px;background:#fff;margin-bottom:12px;display:flex;align-items:center;padding:0 16px;font-size:20px;color:#333;box-shadow:0 3px 10px rgba(0,0,0,.08)}
+#mbtn{height:50px;border-radius:14px;background:#22c55e;color:#fff;font-family:IB;font-size:22px;display:flex;align-items:center;justify-content:center}
+.step{margin:14px 24px;padding:18px 22px;background:#fff;border-radius:20px;font-size:23px;display:flex;gap:16px;align-items:center;box-shadow:0 4px 12px rgba(30,30,80,.08)}
+.step b{width:44px;height:44px;border-radius:50%;background:#4f46e5;color:#fff;font-family:IB;display:flex;align-items:center;justify-content:center;flex:none}
+.float{position:absolute;z-index:30}
+#check{left:600px;top:900px;width:430px;background:#fff;color:#1b1b2e;border-radius:30px;padding:30px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+#check .ci{display:flex;gap:16px;align-items:center;font-size:30px;padding:10px 0;font-family:IB}
+#check .ci span{width:48px;height:48px;border-radius:50%;background:#22c55e;color:#fff;display:flex;align-items:center;justify-content:center;font-size:30px}
+#ready{left:540px;top:1420px;transform:translateX(-50%);background:#22c55e;color:#fff;font-family:IB;font-size:44px;padding:22px 40px;border-radius:30px;white-space:nowrap;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+#tap{left:0;top:0;width:110px;height:110px;margin:-55px 0 0 -55px;border-radius:50%;border:8px solid rgba(255,255,255,.95);background:rgba(255,255,255,.25);z-index:40}
+#cta{left:0;right:0;top:500px;display:flex;flex-direction:column;align-items:center;gap:34px;opacity:0}
+#cta .name{font-family:IB;font-size:110px;letter-spacing:-2px}
+#cta .free{background:#22c55e;color:#fff;font-family:IB;font-size:44px;padding:18px 40px;border-radius:50px}
+#cta .url{font-family:IB;font-size:64px;color:#ffd23f}
+#cta .ap{background:rgba(255,255,255,.12);border:3px solid #ffd23f;font-family:IB;font-size:42px;padding:20px 40px;border-radius:30px}
+#cta .go{background:#fff;color:#4f46e5;font-family:IB;font-size:44px;padding:30px 54px;border-radius:40px;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+#cap{left:60px;right:60px;top:1640px;text-align:center;font-family:IB;font-size:58px;line-height:1.15;text-shadow:0 4px 14px rgba(0,0,0,.8)}
+#cap span{opacity:0}
+#cap span.on{opacity:1}
+#cap span.cur{color:#ffd23f}
+#prog{left:0;top:0;height:10px;background:#ffd23f}
+.plist{padding:10px 0}
+.pi{display:flex;align-items:center;gap:18px;margin:14px 24px;background:#fff;border-radius:22px;padding:14px 18px;box-shadow:0 6px 18px rgba(30,30,80,.1);font-size:24px}
+.pi .ph{width:80px;height:80px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:46px;flex:none}
+.pi .nm{font-family:IB;font-size:25px}.pi .pr{font-size:21px;color:#4f46e5;font-family:IB;margin-top:4px}
+.empty{margin:120px 40px 0;text-align:center;font-size:28px;color:#888}
+.empty div{font-size:110px;margin-bottom:20px;opacity:.5}
+.addb{position:absolute;right:30px;bottom:40px;background:#22c55e;color:#fff;font-family:IB;font-size:30px;padding:22px 34px;border-radius:40px;box-shadow:0 10px 30px rgba(34,197,94,.45)}
+.fld{margin:16px 26px 0;font-size:21px;color:#777}
+.inp{margin:8px 26px 0;height:70px;border-radius:16px;background:#fff;border:3px solid #e2e4f0;display:flex;align-items:center;padding:0 20px;font-size:28px;color:#1b1b2e;font-family:IB}
+.inp.on{border-color:#4f46e5}
+#photo{margin:10px 26px 0;height:220px;border-radius:20px;border:3px dashed #c7c9dc;display:flex;align-items:center;justify-content:center;font-size:26px;color:#999;position:relative;overflow:hidden}
+#photo .im{position:absolute;inset:0;background:#fde68a;display:flex;align-items:center;justify-content:center;font-size:130px;opacity:0}
+#save{margin:26px 26px 0;height:80px;border-radius:20px;background:#4f46e5;color:#fff;font-family:IB;font-size:32px;display:flex;align-items:center;justify-content:center}
+.chips{display:flex;gap:12px;padding:22px 24px 6px;flex-wrap:wrap}
+.chip{padding:12px 22px;border-radius:30px;background:#fff;font-size:23px;font-family:IB;color:#4f46e5;border:3px solid #c7c9f5}
+.chip.on{background:#4f46e5;color:#fff;border-color:#4f46e5}
+.cath{margin:18px 28px 0;font-family:IB;font-size:24px;color:#4f46e5}
+.cbar{height:200px;background:linear-gradient(135deg,#ff8a00,#ffd23f);color:#1b1450;padding:80px 30px 0;font-family:IB;font-size:34px}
+.cbar small{display:block;font-family:IE;font-size:21px;margin-top:4px}
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:22px}
+.cc{background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 6px 18px rgba(30,30,80,.1)}
+.cc .ci2{height:130px;display:flex;align-items:center;justify-content:center;font-size:70px}
+.cc .cn{padding:10px 14px 0;font-family:IB;font-size:21px}.cc .cp{padding:2px 14px 14px;font-size:20px;color:#16a34a;font-family:IB}
+#wa{left:560px;top:1180px;width:460px;background:#25d366;color:#fff;border-radius:30px;padding:26px 30px;font-family:IB;font-size:32px;box-shadow:0 30px 80px rgba(0,0,0,.5);line-height:1.2}
+#wa small{display:block;font-family:IE;font-size:24px;opacity:.95;margin-top:6px}
+#saved{left:540px;top:1420px;background:#22c55e;color:#fff;font-family:IB;font-size:44px;padding:22px 40px;border-radius:30px;white-space:nowrap;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+#tag{left:30px;top:1390px;width:400px;background:#fff;color:#1b1b2e;border-radius:30px;padding:26px;box-shadow:0 30px 80px rgba(0,0,0,.5);font-family:IB;font-size:30px}
+#tag div{padding:8px 0}
+#vt{left:540px;top:1440px;background:#fff;color:#1b1450;font-family:IB;font-size:34px;padding:22px 32px;border-radius:30px;box-shadow:0 20px 50px rgba(0,0,0,.45);white-space:nowrap}
+
+.mods{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;padding:26px}
+.mod.hl{outline:5px solid #ffd23f;background:#fffbe6}
+.prow{display:flex;align-items:center;gap:16px;margin:14px 24px;background:#fff;border-radius:22px;padding:14px 18px;box-shadow:0 6px 18px rgba(30,30,80,.1)}
+.prow .ph{width:76px;height:76px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:44px;flex:none}
+.prow .nm{font-family:IB;font-size:24px}.prow .pr{font-size:21px;color:#4f46e5;font-family:IB;margin-top:4px}
+.prow .q{margin-left:auto;width:58px;height:58px;border-radius:50%;background:#e2e4f0;color:#4f46e5;font-family:IB;font-size:28px;display:flex;align-items:center;justify-content:center;flex:none}
+.prow .q.on{background:#4f46e5;color:#fff}
+#cartbar{position:absolute;left:24px;right:24px;bottom:40px;height:96px;border-radius:26px;background:#1b1450;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 30px;font-family:IB;font-size:28px}
+#cartbar b{color:#ffd23f}
+.tk{margin:22px 24px;background:#fff;border-radius:24px;padding:22px 26px;box-shadow:0 6px 18px rgba(30,30,80,.1)}
+.tl{display:flex;justify-content:space-between;font-size:25px;padding:12px 0;border-bottom:2px dashed #e2e4f0}
+.tl.tot{font-family:IB;font-size:32px;border:0;color:#1b1450;padding-top:18px}
+.pay{display:flex;gap:12px;margin:0 24px}
+.pay div{flex:1;text-align:center;padding:16px 0;border-radius:18px;background:#fff;font-family:IB;font-size:22px;color:#4f46e5;border:3px solid #c7c9f5}
+.pay div.on{background:#4f46e5;color:#fff;border-color:#4f46e5}
+#cobrar{margin:26px 24px 0;height:96px;border-radius:24px;background:#22c55e;color:#fff;font-family:IB;font-size:36px;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(34,197,94,.4)}
+.pdfbar{height:150px;background:#3a3a52;color:#fff;padding:72px 30px 0;font-family:IB;font-size:26px;display:flex;justify-content:space-between}
+#inv{margin:26px 26px;background:#fff;border-radius:10px;padding:30px 30px;box-shadow:0 10px 30px rgba(0,0,0,.15);transform-origin:50% 0}
+.ih{display:flex;align-items:center;gap:18px;padding-bottom:20px;border-bottom:4px solid #4f46e5}
+#lg{width:96px;height:96px;border-radius:22px;background:linear-gradient(135deg,#ff8a00,#ffd23f);color:#1b1450;font-family:IB;font-size:40px;display:flex;align-items:center;justify-content:center;flex:none}
+.ih .bn{font-family:IB;font-size:28px}.ih .bs{font-size:18px;color:#777;margin-top:4px}
+.it{font-family:IB;font-size:22px;color:#4f46e5;margin:20px 0 6px}
+.il{display:flex;justify-content:space-between;font-size:21px;padding:9px 0;color:#333}
+.il.tot{font-family:IB;font-size:28px;color:#1b1450;border-top:2px solid #e2e4f0;margin-top:10px;padding-top:16px}
+.gr{margin-top:22px;text-align:center;font-size:19px;color:#888}
+#pdf{left:560px;top:1150px;width:440px;background:#ef4444;color:#fff;border-radius:30px;padding:26px 30px;font-family:IB;font-size:32px;box-shadow:0 30px 80px rgba(0,0,0,.5);line-height:1.2}
+#pdf small{display:block;font-family:IE;font-size:24px;opacity:.95;margin-top:6px}
+#lgtag{left:40px;top:640px;background:#fff;color:#1b1450;font-family:IB;font-size:32px;padding:20px 28px;border-radius:26px;box-shadow:0 20px 50px rgba(0,0,0,.45);white-space:nowrap}
+</style></head><body>
+<div id="bg"></div><div id="grid"></div>
+<div class="blob" id="b1" style="width:600px;height:600px;background:#7c3aed;left:-150px;top:300px"></div>
+<div class="blob" id="b2" style="width:500px;height:500px;background:#ff8a00;right:-180px;top:1100px;opacity:.3"></div>
+<div id="prog" class="abs"></div>
+<div id="brand" class="abs">__LOGO_CHIP__Catálogo Flash</div>
+<div id="head" class="abs"></div>
+
+<div id="phone" class="abs"><div id="screen"><div id="notch"></div>
+  <div class="scr" id="s0">
+    <div class="appbar">🏠 Inicio<small>Tienda La Esquina</small></div>
+    <div class="mods">
+      <div class="mod" id="mcaja"><span>🧾</span>Caja y ventas</div><div class="mod"><span>📦</span>Productos</div><div class="mod"><span>💸</span>Por cobrar</div>
+      <div class="mod"><span>📊</span>Inventario</div><div class="mod"><span>🛍️</span>Catálogos</div><div class="mod"><span>📈</span>Analítica</div>
+      <div class="mod"><span>🧮</span>Facturación</div><div class="mod"><span>🛒</span>Compras</div><div class="mod"><span>🎓</span>Aprende</div>
+    </div>
+  </div>
+  <div class="scr" id="s1">
+    <div class="appbar">🧾 Caja y ventas<small>Nueva venta</small></div>
+    <div class="prow"><div class="ph" style="background:#fde68a">🧃</div><div><div class="nm">Jugo de chinola</div><div class="pr">RD$ 75</div></div><div class="q" id="q_a">＋</div></div>
+    <div class="prow"><div class="ph" style="background:#bbf7d0">🧴</div><div><div class="nm">Detergente líquido</div><div class="pr">RD$ 180</div></div><div class="q" id="q_b">＋</div></div>
+    <div class="prow"><div class="ph" style="background:#bfdbfe">💧</div><div><div class="nm">Agua 20 oz</div><div class="pr">RD$ 35</div></div><div class="q">＋</div></div>
+    <div class="prow"><div class="ph" style="background:#e9d5ff">🧽</div><div><div class="nm">Esponja doble</div><div class="pr">RD$ 40</div></div><div class="q">＋</div></div>
+    <div id="cartbar"><span id="cn">🛒 0 productos</span><b id="ct">RD$ 0</b></div>
+  </div>
+  <div class="scr" id="s2">
+    <div class="appbar">🧾 Cobrar<small>Venta de mostrador</small></div>
+    <div class="tk">
+      <div class="tl"><span>2 × Jugo de chinola</span><span>RD$ 150</span></div>
+      <div class="tl"><span>1 × Detergente líquido</span><span>RD$ 180</span></div>
+      <div class="tl tot"><span>Total</span><span>RD$ 330</span></div>
+    </div>
+    <div id="cobrar">Cobrar RD$ 330</div>
+  </div>
+  <div class="scr" id="s3">
+    <div class="pdfbar"><span>📄 Factura.pdf</span><span>⤓</span></div>
+    <div id="inv">
+      <div class="ih"><div id="lg">LE</div><div><div class="bn">Tienda La Esquina</div><div class="bs">Factura · Venta de mostrador</div></div></div>
+      <div class="it">Detalle</div>
+      <div class="il"><span>2 × Jugo de chinola</span><span>RD$ 150</span></div>
+      <div class="il"><span>1 × Detergente líquido</span><span>RD$ 180</span></div>
+      <div class="il tot"><span>Total</span><span>RD$ 330</span></div>
+      <div class="gr">¡Gracias por su compra!</div>
+    </div>
+  </div>
+  <div class="scr" id="s4">
+    <div class="appbar">🎓 Aprende<small>Videotutoriales</small></div>
+    <div id="player"><div id="mini"><div class="mrow" id="m1">🧃 2 × Jugo de chinola</div><div class="mrow" id="m2">🧴 1 × Detergente</div><div class="mrow" id="m3">📄 Factura PDF ✓</div><div id="mbtn">Cobrar</div></div><div id="pbar"><i id="pb"></i></div></div>
+    <div class="step"><b>1</b>Entra a Caja y ventas</div>
+    <div class="step"><b>2</b>Elige los productos</div>
+    <div class="step"><b>3</b>Cobra y sale tu factura</div>
+  </div>
+</div></div>
+
+<div class="qm" id="q1">?</div><div class="qm" id="q2">?</div><div class="qm" id="q3">?</div>
+<div id="saved" class="float">✓ Venta registrada</div>
+<div id="pdf" class="float">📄 Factura en PDF<small>Con el logo de tu negocio</small></div>
+<div id="vt" class="float">▶ «Caja y factura»</div>
+<div id="tap" class="float"></div>
+
+<div id="cta" class="abs">__LOGO_BIG__<div class="name">Catálogo Flash</div>
+  <div class="free">GRATIS · SIN TARJETA</div><div class="url">catalogoflash.com</div>
+  <div class="ap">🎓 Busca «Aprende» en la plataforma</div><div class="go" id="go">Crear mi cuenta 👉</div></div>
+
+<div id="cap" class="abs"></div>
+<script>
+const D = __DURS__, LINES = __LINES__, GAP = 0.3, T0 = 0.3;
+const S = []; let tt = T0; for (const d of D) { S.push([tt, tt + d]); tt += d + GAP; }
+const TOTAL = S[S.length - 1][1] + 1.8; window.TOTAL = TOTAL;
+const HEAD = ["¿Cómo saco una <em>factura</em>? 🤔", "Entra a <em>Caja y ventas</em> 🧾", "Toca <em>cobrar</em> ✅", "Factura <em>PDF</em> con tu logo", "Paso a paso en <em>Aprende</em> 🎓", "Empieza <em>gratis</em> hoy"];
+const cl = x => Math.max(0, Math.min(1, x)), eo = x => 1 - Math.pow(1 - cl(x), 3);
+const back = x => { x = cl(x); const c = 1.7; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const $ = id => document.getElementById(id);
+const LW = LINES.map(l => l.split(" "));
+const LAST = S.length - 1;
+function sh(el, o, tr) { el.style.opacity = o; if (tr !== undefined) el.style.transform = tr; }
+function floatEl(id, on, u, t0, dx, rot, dy = 0, extra = "") {
+  const el = $(id); if (!on || u < t0) { el.style.opacity = 0; return; }
+  const k = back((u - t0) / 0.5); el.style.opacity = cl((u - t0) / 0.2);
+  el.style.transform = `${extra} translate(${dx * (1 - k)}px,${dy * (1 - k) + 6 * Math.sin(u * 3)}px) rotate(${rot * k}deg) scale(${0.7 + 0.3 * k})`;
+}
+function tapAt(el, k) { const r = el.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2, k]; }
+function render(t) {
+  let sc = 0; for (let i = 0; i < S.length; i++) if (t >= S[i][0] - GAP / 2) sc = i;
+  const u = t - S[sc][0], hu = t - (S[sc][0] - GAP / 2);
+  $("prog").style.width = (100 * t / TOTAL) + "%";
+  $("b1").style.transform = `translate(${80 * Math.sin(t * 0.6)}px,${60 * Math.cos(t * 0.5)}px)`;
+  $("b2").style.transform = `translate(${-70 * Math.sin(t * 0.4)}px,${50 * Math.cos(t * 0.7)}px)`;
+  $("head").innerHTML = "<span>" + HEAD[sc] + "</span>"; sh($("head"), cl(hu / 0.25), `scale(${0.8 + 0.2 * back(hu / 0.4)})`);
+  const ph = $("phone");
+  if (sc < LAST) { const k = eo(t / 0.6); sh(ph, 1, `translateY(${900 * (1 - k)}px)`); }
+  else { const k = eo(hu / 0.5); sh(ph, 1 - k, `translateY(${700 * k}px) scale(${1 - 0.3 * k})`); }
+  const map = [0, 1, 2, 3, 4, 4];
+  ["s0", "s1", "s2", "s3", "s4"].forEach((id, k) => { const on = map[sc] === k; const keep = sc === LAST; const a = on ? (keep ? 1 : cl(hu / 0.2)) : 0; sh($(id), a, `translateX(${on && !keep ? (1 - eo(hu / 0.3)) * 60 : 0}px)`); });
+  // s0
+  [[200, 640, 0.9], [860, 760, 1.3], [180, 1150, 1.7]].forEach(([x, y, t0], k) => {
+    const el = $("q" + (k + 1)); if (sc === 0 && t > t0) { const a = back((t - t0) / 0.4); sh(el, 1, `translate(${x}px,${y + 10 * Math.sin(t * 4 + k)}px) rotate(${(k - 1) * 14 + 6 * Math.sin(t * 3 + k)}deg) scale(${a})`); } else sh(el, 0);
+  });
+  $("mcaja").classList.toggle("hl", sc === 0 && u > 2.2);
+  $("mcaja").style.transform = sc === 0 && u > 2.2 ? `scale(${1 + 0.05 * Math.sin(t * 8)})` : "";
+  // s1: agregar productos
+  const s1u = sc === 1 ? u : 9;
+  const adds = [[1.3, "q_a", 1, 75], [1.9, "q_a", 2, 150], [2.6, "q_b", 3, 330]];
+  let n = 0, tot = 0; adds.forEach(([a, , nn, tt2]) => { if (s1u > a + 0.15) { n = nn; tot = tt2; } });
+  $("cn").textContent = "🛒 " + n + (n === 1 ? " producto" : " productos"); $("ct").textContent = "RD$ " + tot;
+  $("q_a").classList.toggle("on", s1u > 1.45); $("q_a").textContent = s1u > 2.05 ? "2" : s1u > 1.45 ? "1" : "＋";
+  $("q_b").classList.toggle("on", s1u > 2.75); $("q_b").textContent = s1u > 2.75 ? "1" : "＋";
+  $("cartbar").style.transform = `scale(${sc === 1 && adds.some(([a]) => u > a + 0.15 && u < a + 0.35) ? 1.04 : 1})`;
+  // s2: cobrar
+  $("cobrar").style.transform = `scale(${sc === 2 && u > 1.0 && u < 1.25 ? 0.93 : 1})`;
+  floatEl("saved", sc === 2, u, 1.2, 0, 0, 80, "translateX(-50%)");
+  // s3: factura
+  const iv = sc === 3 ? eo((u - 0.1) / 0.5) : 1; sh($("inv"), sc === 3 ? cl((u - 0.05) / 0.3) : 1, `translateY(${(1 - iv) * 80}px)`);
+  $("lg").style.transform = sc === 3 ? `scale(${u > 1.4 ? 1 + 0.08 * Math.sin(t * 7) : 1})` : "";
+  floatEl("pdf", sc === 3, u, 0.6, 200, 3);
+  // s4: aprende
+  const pu = sc === 4 ? u : sc === LAST ? 3.8 : 0;
+  $("pb").style.width = (100 * cl(pu / 4)) + "%";
+  ["m1", "m2", "m3"].forEach((id, k) => sh($(id), cl((pu - 0.4 - k * 0.5) / 0.3)));
+  document.querySelectorAll("#s4 .step").forEach((s, k) => { const a = sc >= 4 ? eo((pu - 0.6 - k * 0.5) / 0.35) : 0; sh(s, a, `translateY(${(1 - a) * 40}px)`); });
+  floatEl("vt", sc === 4, u, 0.5, 200, -3, 0, "translateX(-50%)");
+  // tap
+  let tp = null;
+  if (sc === 0 && u > 2.4 && u < 3.4) tp = tapAt($("mcaja"), u - 2.4);
+  if (sc === 1) { for (const [a, id] of adds) if (u > a - 0.3 && u < a + 0.4) tp = tapAt($(id), u - a + 0.3); }
+  if (sc === 2 && u > 0.7 && u < 1.6) tp = tapAt($("cobrar"), u - 0.7);
+  if (sc === LAST && u > 3.6 && u < 4.7) tp = tapAt($("go"), u - 3.6);
+  if (tp) { const k = tp[2]; sh($("tap"), cl(k / 0.15) * (1 - cl((k - 0.55) / 0.15)), `translate(${tp[0]}px,${tp[1]}px) scale(${1 - 0.25 * Math.sin(cl((k - 0.2) / 0.3) * Math.PI)})`); }
+  else sh($("tap"), 0);
+  if (sc === LAST) { const k = back((hu - 0.3) / 0.6); sh($("cta"), cl((hu - 0.3) / 0.3), `scale(${0.6 + 0.4 * k})`); $("go").style.transform = `scale(${1 + 0.05 * Math.sin(t * 8)})`; }
+  else sh($("cta"), 0);
+  const li = S.findIndex(([a, b]) => t >= a - 0.05 && t <= b + 0.15);
+  if (li < 0) { $("cap").innerHTML = ""; return; }
+  const w = LW[li], f = cl((t - S[li][0]) / (S[li][1] - S[li][0]));
+  const tw = w.reduce((s, x) => s + x.length + 1, 0); let acc = 0, cur = -1;
+  for (let k = 0; k < w.length; k++) { if (f * tw >= acc) cur = k; acc += w[k].length + 1; }
+  const c0 = Math.floor(cur / 6) * 6, chunk = w.slice(c0, c0 + 6);
+  $("cap").innerHTML = chunk.map((x, k) => `<span class="${c0 + k <= cur ? 'on' : ''} ${c0 + k === cur ? 'cur' : ''}">${x}</span>`).join(" ");
+}
+window.render = render;
+</script></body></html>
