@@ -11,3 +11,4 @@
 | 2026-12-12 | equipo | función destacada / antes vs después | equipo con permisos: una sola clave para todos → cada persona con su propio acceso, tú decides los permisos, hasta 3 personas en el plan gratis | 1414600898409906_122118975189541802 |
 | 2026-12-13 | factura | Aprende (preguntas frecuentes) | "¿Cómo saco una factura con mi logo?": Caja y ventas → elegir productos → cobrar → factura PDF con el logo del negocio; paso a paso en Aprende | 1414600898409906_122119260069541802 |
 | 2026-12-27 | fiaos | Aprende (preguntas frecuentes) | "¿Cómo llevo los fiaos sin el cuaderno?": Cuentas por cobrar → elegir cliente → anotar fiao → registrar abono y ver cuánto falta; paso a paso en Aprende | 1414600898409906_122122984137541802 |
+| 2026-12-28 | inventario | Aprende | módulo Inventario: ver cuánto queda de cada producto, aviso de productos que se acaban, comprar a tiempo y no perder la venta; videotutorial en Aprende | 1414600898409906_122123250297541802 |
